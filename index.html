@@ -522,6 +522,37 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
+    .card-prep {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .card-prep-title {
+      font-weight: 700;
+      color: var(--color-info);
+      font-size: 12px;
+    }
+    .prep-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #090F1E;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      padding: 6px 8px;
+    }
+    .prep-row code {
+      font-family: var(--font-heading);
+      font-size: 11px;
+      color: #E2E8F0;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
     .card-cmd {
       margin-top: auto;
       padding: 10px 12px;
@@ -1006,9 +1037,20 @@
             <p class="dl-desc" data-i18n="linDesc">รองรับ Linux ทุกตัว (รวมถึงเครื่องที่ดาวน์โหลดผ่าน Chrome ไม่ได้) แค่เปิด Terminal แล้ววางคำสั่งด้านล่าง ระบบจะดาวน์โหลด แตกไฟล์ และติดตั้ง AI ให้ครบอัตโนมัติ</p>
             <ul class="feat-list">
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="linF1">1. เปิดหน้าต่าง Terminal บน Linux (กด Ctrl + Alt + T)</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="linF2">2. กดปุ่มคัดลอกคำสั่งด้านล่าง แล้ววางใน Terminal กด Enter</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="linF3">3. รอติดตั้ง AI + ไอคอนหน้าจอ + บริการ 24 ชม. อัตโนมัติจนเสร็จ</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="linF2">2. ถ้าเครื่องยังไม่มี curl หรือ wget ให้ลงตัวใดตัวหนึ่งก่อนจากกล่องด้านล่าง</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="linF3">3. วางคำสั่งติดตั้งอัตโนมัติแล้วกด Enter (ลง AI + ไอคอนหน้าจอครบ)</span></li>
             </ul>
+            <div class="card-prep" aria-label="ติดตั้งเครื่องมือดึงไฟล์ curl หรือ wget ก่อนติดตั้ง">
+              <div class="card-prep-title" data-i18n="linPrepTitle">ขั้นเตรียมเครื่อง (เลือกติดตั้ง curl หรือ wget หากยังไม่มี):</div>
+              <div class="prep-row">
+                <code id="prep-curl">sudo apt update && sudo apt install -y curl</code>
+                <button type="button" class="copy-hash-btn" data-copy-target="prep-curl" data-i18n="copyCurlPrep">คัดลอก</button>
+              </div>
+              <div class="prep-row">
+                <code id="prep-wget">sudo apt update && sudo apt install -y wget</code>
+                <button type="button" class="copy-hash-btn" data-copy-target="prep-wget" data-i18n="copyWgetPrep">คัดลอก</button>
+              </div>
+            </div>
             <div class="card-cmd" aria-label="คำสั่งติดตั้ง Linux ผ่าน Terminal">
               <span class="card-cmd-label" data-i18n="linCmdLbl">คำสั่งติดตั้งอัตโนมัติ (วางใน Terminal แล้วกด Enter):</span><code id="linux-cmd-curl">curl -fsSL https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Linux-Installer.run -o cctv-install.run && bash cctv-install.run</code>
             </div>
@@ -1146,21 +1188,36 @@ python -m venv .venv
         <div id="panel-lin" class="install-panel" role="tabpanel" aria-labelledby="tab-lin">
           <ol class="steps-ol">
             <li>เปิดหน้าต่าง <strong>Terminal</strong> บนเครื่อง Linux (กด <code>Ctrl + Alt + T</code>) — ไม่ต้องดาวน์โหลดไฟล์ผ่านเบราว์เซอร์ Chrome</li>
-            <li>คัดลอกคำสั่ง <strong>แบบ curl</strong> ด้านขวาไปวางแล้วกด <strong>Enter</strong> (หากเครื่องแจ้งว่าไม่มี curl ให้ใช้คำสั่ง <strong>แบบ wget</strong> แทน)</li>
-            <li>ระบบจะดาวน์โหลดไฟล์, แตกไฟล์ลง <code>~/CCTV-Monitor</code>, ติดตั้งแพ็กเกจ + AI YOLO11n และสร้างไอคอน Desktop ให้อัตโนมัติ</li>
-            <li>หากต้องการเปิดเฝ้าระวัง 24 ชม. หรือดูกล้องนอกบ้าน รัน <code>~/CCTV-Monitor/install-service.sh</code> และ <code>~/CCTV-Monitor/setup-vpn.sh</code> ได้ทันที</li>
+            <li><strong>ขั้นเตรียมเครื่อง (เลือกอย่างใดอย่างหนึ่ง):</strong> หากเครื่องยังไม่มี <code>curl</code> หรือ <code>wget</code> (เครื่องมือดึงไฟล์ผ่าน Terminal) ให้คัดลอกคำสั่งติดตั้ง <strong>curl</strong> หรือ <strong>wget</strong> จากกล่องแรกด้านขวาไปรันก่อน</li>
+            <li>คัดลอกคำสั่งติดตั้งอัตโนมัติ (<strong>แบบ curl</strong> หรือ <strong>แบบ wget</strong> ตามตัวที่เลือกใช้) ไปวางแล้วกด <strong>Enter</strong></li>
+            <li>ระบบจะดาวน์โหลด, แตกไฟล์ลง <code>~/CCTV-Monitor</code>, ติดตั้ง AI YOLO11n และสร้างไอคอน Desktop ให้อัตโนมัติ (รัน <code>~/CCTV-Monitor/install-service.sh</code> และ <code>setup-vpn.sh</code> ได้ทันที)</li>
           </ol>
           <div style="display:grid;gap:12px;">
             <div class="code-box">
               <div class="code-bar">
-                <span>วิธีที่ 1 (แนะนำ) — ติดตั้งอัตโนมัติด้วย curl</span>
+                <span>ขั้นที่ 0 (เตรียมเครื่อง) — ติดตั้ง curl หรือ wget (เลือกใช้ตัวใดตัวหนึ่ง)</span>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="copy-btn" data-copy="sudo apt update && sudo apt install -y curl">คัดลอกลง curl</button>
+                  <button type="button" class="copy-btn" data-copy="sudo apt update && sudo apt install -y wget">คัดลอกลง wget</button>
+                </div>
+              </div>
+              <pre id="code-lin-prep"># Ubuntu / Debian / Linux Mint (เลือกติดตั้ง curl หรือ wget)
+sudo apt update && sudo apt install -y curl
+sudo apt update && sudo apt install -y wget
+
+# Fedora / RHEL:  sudo dnf install -y curl wget
+# Arch Linux:     sudo pacman -Sy --noconfirm curl wget</pre>
+            </div>
+            <div class="code-box">
+              <div class="code-bar">
+                <span>วิธีที่ 1 — ติดตั้งอัตโนมัติด้วย curl</span>
                 <button type="button" class="copy-btn" data-copy-target="code-lin-curl">คัดลอก curl</button>
               </div>
               <pre id="code-lin-curl">curl -fsSL https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Linux-Installer.run -o cctv-install.run && bash cctv-install.run</pre>
             </div>
             <div class="code-box">
               <div class="code-bar">
-                <span>วิธีที่ 2 (สำรอง) — ติดตั้งอัตโนมัติด้วย wget (กรณีไม่มี curl)</span>
+                <span>วิธีที่ 2 — ติดตั้งอัตโนมัติด้วย wget</span>
                 <button type="button" class="copy-btn" data-copy-target="code-lin-wget">คัดลอก wget</button>
               </div>
               <pre id="code-lin-wget">wget -qO cctv-install.run https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Linux-Installer.run && bash cctv-install.run</pre>
@@ -1310,7 +1367,8 @@ python -m venv .venv
           winTitle: 'ชุดโปรแกรม Windows', winDesc: 'หน้าจอภาษาไทยตัวใหญ่ใช้งานง่าย ค้นหากล้องอัตโนมัติ เปิดภาพสดผ่าน VLC พับเก็บเบื้องหลังพร้อมป้ายสถานะมุมขวาล่าง และมี QR Code เชื่อมมือถือในตัว',
           winF1: 'รันทันทีผ่าน CctvMonitor.exe พร้อมไอคอนหน้าจอ', winF2: 'AI YOLO11n + แจ้งเตือนภาพและคลิป H.264 เข้า Telegram', winF3: 'เซิร์ฟเวอร์ดูผ่านมือถือ + แถม APK สำหรับสแกน QR ในชุด', dlWinBtn: 'ดาวน์โหลด Windows (.zip)',
           linTitle: 'ติดตั้ง Linux ผ่าน Terminal (ไม่ต้องใช้ Chrome)', linDesc: 'รองรับ Linux ทุกตัว (รวมถึงเครื่องที่ดาวน์โหลดผ่าน Chrome ไม่ได้) แค่เปิด Terminal แล้ววางคำสั่งด้านล่าง ระบบจะดาวน์โหลด แตกไฟล์ และติดตั้ง AI ให้ครบอัตโนมัติ',
-          linF1: '1. เปิดหน้าต่าง Terminal บน Linux (กด Ctrl + Alt + T)', linF2: '2. กดปุ่มคัดลอกคำสั่งด้านล่าง แล้ววางใน Terminal กด Enter', linF3: '3. รอติดตั้ง AI + ไอคอนหน้าจอ + บริการ 24 ชม. อัตโนมัติจนเสร็จ',
+          linF1: '1. เปิดหน้าต่าง Terminal บน Linux (กด Ctrl + Alt + T)', linF2: '2. ถ้าเครื่องยังไม่มี curl หรือ wget ให้ลงตัวใดตัวหนึ่งก่อนจากกล่องด้านล่าง', linF3: '3. วางคำสั่งติดตั้งอัตโนมัติแล้วกด Enter (ลง AI + ไอคอนหน้าจอครบ)',
+          linPrepTitle: 'ขั้นเตรียมเครื่อง (เลือกติดตั้ง curl หรือ wget หากยังไม่มี):', copyCurlPrep: 'คัดลอก', copyWgetPrep: 'คัดลอก',
           linCmdLbl: 'คำสั่งติดตั้งอัตโนมัติ (วางใน Terminal แล้วกด Enter):', dlLinCurlBtn: 'คัดลอกคำสั่งติดตั้ง (curl)', dlLinWgetBtn: 'คัดลอกคำสั่งสำรอง (wget กรณีไม่มี curl)',
           andTitle: 'แอปดูกล้องบนมือถือ Android', andDesc: 'แอป Material 3 ใช้งานง่าย ดูภาพสดและคลิปย้อนหลังผ่านมือถือได้ทุกที่ พร้อมปุ่มสแกน QR Code จากหน้าจอคอมเพื่อเชื่อมต่อทั้ง Wi-Fi บ้านและ VPN ในครั้งเดียว',
           qrTitle: 'สแกนโหลด APK ลงมือถือได้เลย', qrSub: 'เปิดกล้องมือถือส่องคิวอาร์โค้ดนี้เพื่อดาวน์โหลดไฟล์ติดตั้งทันที', dlAndBtn: 'ดาวน์โหลด Android (.apk)',
@@ -1337,7 +1395,8 @@ python -m venv .venv
           winTitle: 'Windows Desktop Suite', winDesc: 'Large-text Thai GUI with automatic ONVIF camera discovery, VLC live streaming, floating background status pill, and dual QR mobile pairing.',
           winF1: 'One-click launch via CctvMonitor.exe + desktop shortcut', winF2: 'YOLO11n AI + H.264 photo & video Telegram alerts', winF3: 'Built-in mobile HTTP server + bundled APK QR download', dlWinBtn: 'Download Windows (.zip)',
           linTitle: 'Linux Terminal Install (No Chrome Needed)', linDesc: 'Works on every Linux distro (including minimal/server setups without browser downloads). Open Terminal, paste one command below, and press Enter for full auto-install.',
-          linF1: '1. Open Terminal on Linux (press Ctrl + Alt + T)', linF2: '2. Click Copy below, paste into Terminal, and press Enter', linF3: '3. Automatically installs YOLO11n AI, Desktop icon & 24/7 option',
+          linF1: '1. Open Terminal on Linux (press Ctrl + Alt + T)', linF2: '2. If curl or wget is missing, install either one from the box below first', linF3: '3. Paste the auto-install command & press Enter (installs AI + Desktop icon)',
+          linPrepTitle: 'Prerequisite (install curl or wget first if missing):', copyCurlPrep: 'Copy', copyWgetPrep: 'Copy',
           linCmdLbl: 'Auto-install command (paste in Terminal & press Enter):', dlLinCurlBtn: 'Copy Install Command (curl)', dlLinWgetBtn: 'Copy Fallback Command (wget)',
           andTitle: 'Android Mobile Viewer', andDesc: 'Material 3 viewer app for live MJPEG streams and recorded clips anywhere. Scan the desktop QR code once to sync both Home Wi-Fi and Tailscale VPN.',
           qrTitle: 'Scan to Download APK', qrSub: 'Point your Android camera here to download the installer directly', dlAndBtn: 'Download Android (.apk)',
