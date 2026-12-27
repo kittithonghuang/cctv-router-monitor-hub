@@ -576,8 +576,10 @@
       user-select: none;
     }
 
-    /* Android QR Box inside card */
+    /* Android QR Box inside card (Clickable to open enlarged popup modal) */
     .qr-inline {
+      width: 100%;
+      text-align: left;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -585,6 +587,12 @@
       border-radius: var(--radius-sm);
       background: var(--color-surface);
       border: 1px solid var(--color-border);
+      color: inherit;
+      transition: border-color 180ms ease, background 180ms ease;
+    }
+    .qr-inline:hover {
+      border-color: var(--color-accent);
+      background: var(--color-muted);
     }
     .qr-frame {
       width: 78px;
@@ -597,8 +605,94 @@
       place-items: center;
     }
     .qr-frame img { width: 100%; height: 100%; display: block; }
-    .qr-caption { font-size: 13px; color: var(--color-muted-foreground); line-height: 1.45; }
+    .qr-caption { font-size: 13px; color: var(--color-muted-foreground); line-height: 1.45; flex: 1; }
     .qr-caption strong { display: block; color: var(--color-foreground); font-size: 13.5px; margin-bottom: 2px; }
+    .qr-zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+
+    /* QR Enlarged Popup Modal */
+    .qr-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .qr-modal-backdrop.open { display: flex; }
+    .qr-modal {
+      width: 100%;
+      max-width: 400px;
+      background: var(--color-card);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+    .qr-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .qr-modal-head h3 {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 17px;
+      color: var(--color-foreground);
+    }
+    .qr-modal-big {
+      width: 280px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 14px;
+      padding: 14px;
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      display: grid;
+      place-items: center;
+    }
+    .qr-modal-big img { width: 100%; height: 100%; display: block; }
+    .qr-modal-note {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--color-muted-foreground);
+      line-height: 1.55;
+    }
+
+    /* Troubleshooting Callout Box */
+    .trouble-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--color-muted-foreground);
+    }
+    .trouble-box h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--color-info);
+    }
+    .trouble-box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .trouble-box strong { color: var(--color-foreground); }
+    .trouble-box code { color: #A7F3D0; background: #090F1E; padding: 1px 5px; border-radius: 4px; font-family: var(--font-heading); font-size: 12px; }
+    html[data-theme="light"] .trouble-box code { color: #0F172A; background: #E2E8F0; }
 
     /* Extra Utility Strip (Manual + Scanner + GitHub) */
     .extras-grid {
@@ -907,11 +1001,11 @@
           </p>
 
           <div class="hero-cta">
-            <a id="smart-cta" class="btn btn-primary" href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Windows.zip">
+            <a id="smart-cta" class="btn btn-primary" href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Windows-Setup.exe">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
               </svg>
-              <span id="smart-cta-label" data-i18n="smartCtaDefault">ดาวน์โหลดสำหรับ Windows (4.83 MB)</span>
+              <span id="smart-cta-label" data-i18n="smartCtaDefault">ดาวน์โหลดตัวติดตั้ง Windows (.exe • 4.85 MB)</span>
             </a>
             <a class="btn btn-secondary" href="https://github.com/kittithonghuang/cctv-router-monitor" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1006,19 +1100,23 @@
             <h3 data-i18n="winTitle">ชุดโปรแกรม Windows</h3>
             <p class="dl-desc" data-i18n="winDesc">หน้าจอภาษาไทยตัวใหญ่ใช้งานง่าย ค้นหากล้องอัตโนมัติ เปิดภาพสดผ่าน VLC พับเก็บเบื้องหลังพร้อมป้ายสถานะมุมขวาล่าง และมี QR Code เชื่อมมือถือในตัว</p>
             <ul class="feat-list">
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="winF1">รันทันทีผ่าน CctvMonitor.exe พร้อมไอคอนหน้าจอ</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="winF1">เลือกได้ทั้งไฟล์ .exe (กดติดตั้งอัตโนมัติ) หรือ .zip (แตกไฟล์เอง)</span></li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="winF2">AI YOLO11n + แจ้งเตือนภาพและคลิป H.264 เข้า Telegram</span></li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="winF3">เซิร์ฟเวอร์ดูผ่านมือถือ + แถม APK สำหรับสแกน QR ในชุด</span></li>
             </ul>
             <div class="file-meta">
-              <div class="file-meta-row"><span>ไฟล์</span><code>CCTV-Monitor-Windows.zip</code></div>
-              <div class="file-meta-row"><span>ขนาด</span><code>4.83 MB (5,063,269 B)</code></div>
-              <div class="file-meta-row"><span>รหัสตรวจสอบ SHA-256</span><code>a640eaddb2318975</code></div>
+              <div class="file-meta-row"><span>ตัวติดตั้งอัตโนมัติ (.exe)</span><code>CCTV-Monitor-Windows-Setup.exe (4.85 MB)</code></div>
+              <div class="file-meta-row"><span>ไฟล์แตกเอง (.zip)</span><code>CCTV-Monitor-Windows.zip (4.83 MB)</code></div>
+              <div class="file-meta-row"><span>รหัสตรวจสอบ SHA-256 (.exe)</span><code>630951720498a733</code></div>
             </div>
-            <div class="dl-actions">
-              <a class="btn btn-primary" href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Windows.zip">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-                <span data-i18n="dlWinBtn">ดาวน์โหลด Windows (.zip)</span>
+            <div class="dl-actions-split">
+              <a class="btn btn-primary btn-sm" href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Windows-Setup.exe">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span data-i18n="dlWinExeBtn">.exe (ติดตั้งเอง)</span>
+              </a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Windows.zip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span data-i18n="dlWinZipBtn">.zip (แตกไฟล์)</span>
               </a>
             </div>
           </article>
@@ -1078,15 +1176,19 @@
             </div>
             <h3 data-i18n="andTitle">แอปดูกล้องบนมือถือ Android</h3>
             <p class="dl-desc" data-i18n="andDesc">แอป Material 3 ใช้งานง่าย ดูภาพสดและคลิปย้อนหลังผ่านมือถือได้ทุกที่ พร้อมปุ่มสแกน QR Code จากหน้าจอคอมเพื่อเชื่อมต่อทั้ง Wi-Fi บ้านและ VPN ในครั้งเดียว</p>
-            <div class="qr-inline">
+            <button type="button" class="qr-inline" id="open-qr-modal" aria-haspopup="dialog" aria-controls="qr-modal-backdrop" aria-label="คลิกเพื่อขยาย QR Code ดาวน์โหลดแอป Android APK">
               <div class="qr-frame">
                 <img src="assets/qr-apk-release.svg" alt="QR Code ดาวน์โหลดไฟล์ CCTV-Monitor-Mobile.apk ลงมือถือ Android" width="68" height="68" />
               </div>
               <div class="qr-caption">
                 <strong data-i18n="qrTitle">สแกนโหลด APK ลงมือถือได้เลย</strong>
                 <span data-i18n="qrSub">เปิดกล้องมือถือส่องคิวอาร์โค้ดนี้เพื่อดาวน์โหลดไฟล์ติดตั้งทันที</span>
+                <span class="qr-zoom-hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
+                  <span data-i18n="qrZoomHint">คลิกที่ QR เพื่อขยายใหญ่</span>
+                </span>
               </div>
-            </div>
+            </button>
             <div class="file-meta">
               <div class="file-meta-row"><span>ไฟล์</span><code>CCTV-Monitor-Mobile.apk</code></div>
               <div class="file-meta-row"><span>ขนาด</span><code>9.56 MB (10,020,968 B)</code></div>
@@ -1168,14 +1270,14 @@
 
         <div id="panel-win" class="install-panel active" role="tabpanel" aria-labelledby="tab-win">
           <ol class="steps-ol">
-            <li>ดาวน์โหลดไฟล์ <strong>CCTV-Monitor-Windows.zip</strong> แล้วแตกไฟล์ลงโฟลเดอร์ที่ต้องการ (เช่น <code>C:\CCTV-Monitor</code>)</li>
-            <li>ติดตั้ง Python 3.12 และสร้างสภาพแวดล้อมเสมือน <code>.venv</code> ด้วยคำสั่งด้านขวา (ทำครั้งเดียว)</li>
-            <li>ดับเบิลคลิก <strong>CctvMonitor.exe</strong> แล้วกดปุ่ม <strong>ค้นหากล้องอัตโนมัติ</strong></li>
+            <li><strong>แบบง่ายที่สุด (ไฟล์ .exe):</strong> ดาวน์โหลด <strong>CCTV-Monitor-Windows-Setup.exe</strong> แล้วดับเบิลคลิก กดปุ่ม <strong>เริ่มติดตั้งอัตโนมัติ</strong> (ระบบจะแตกไฟล์, สร้างไอคอน Desktop และตั้งค่า Python AI ให้อัตโนมัติ)</li>
+            <li><strong>แบบแตกไฟล์เอง (ไฟล์ .zip):</strong> ดาวน์โหลด <strong>CCTV-Monitor-Windows.zip</strong> แตกไฟล์ลง <code>C:\CCTV-Monitor</code> แล้วรันคำสั่งด้านขวาใน PowerShell 1 ครั้ง</li>
+            <li>เปิดโปรแกรม <strong>CCTV Router Monitor</strong> แล้วกดปุ่ม <strong>ค้นหากล้องอัตโนมัติ</strong></li>
             <li>กด <strong>แจ้งเตือน Telegram</strong> นำ HTTP API Token จาก <code>@BotFather</code> มาวางแล้วกดดึง Chat ID อัตโนมัติ</li>
           </ol>
           <div class="code-box">
             <div class="code-bar">
-              <span>Windows PowerShell — ติดตั้งไลบรารีครั้งแรก</span>
+              <span>กรณีใช้ไฟล์ .zip (แตกไฟล์เอง) — ติดตั้งไลบรารีครั้งแรก</span>
               <button type="button" class="copy-btn" data-copy-target="code-win">คัดลอก</button>
             </div>
             <pre id="code-win">cd C:\CCTV-Monitor
@@ -1186,12 +1288,22 @@ python -m venv .venv
         </div>
 
         <div id="panel-lin" class="install-panel" role="tabpanel" aria-labelledby="tab-lin">
-          <ol class="steps-ol">
-            <li>เปิดหน้าต่าง <strong>Terminal</strong> บนเครื่อง Linux (กด <code>Ctrl + Alt + T</code>) — ไม่ต้องดาวน์โหลดไฟล์ผ่านเบราว์เซอร์ Chrome</li>
-            <li><strong>ขั้นเตรียมเครื่อง (เลือกอย่างใดอย่างหนึ่ง):</strong> หากเครื่องยังไม่มี <code>curl</code> หรือ <code>wget</code> (เครื่องมือดึงไฟล์ผ่าน Terminal) ให้คัดลอกคำสั่งติดตั้ง <strong>curl</strong> หรือ <strong>wget</strong> จากกล่องแรกด้านขวาไปรันก่อน</li>
-            <li>คัดลอกคำสั่งติดตั้งอัตโนมัติ (<strong>แบบ curl</strong> หรือ <strong>แบบ wget</strong> ตามตัวที่เลือกใช้) ไปวางแล้วกด <strong>Enter</strong></li>
-            <li>ระบบจะดาวน์โหลด, แตกไฟล์ลง <code>~/CCTV-Monitor</code>, ติดตั้ง AI YOLO11n และสร้างไอคอน Desktop ให้อัตโนมัติ (รัน <code>~/CCTV-Monitor/install-service.sh</code> และ <code>setup-vpn.sh</code> ได้ทันที)</li>
-          </ol>
+          <div>
+            <ol class="steps-ol">
+              <li>เปิดหน้าต่าง <strong>Terminal</strong> บนเครื่อง Linux (กด <code>Ctrl + Alt + T</code>) — ไม่ต้องดาวน์โหลดไฟล์ผ่านเบราว์เซอร์ Chrome</li>
+              <li><strong>ขั้นเตรียมเครื่อง (เลือกอย่างใดอย่างหนึ่ง):</strong> <code>curl</code> และ <code>wget</code> คือเครื่องมือดึงไฟล์จากอินเทอร์เน็ตผ่าน Terminal หากเครื่องยังไม่มีให้คัดลอกคำสั่งติดตั้งจากกล่องแรกด้านขวาไปรันก่อน</li>
+              <li>คัดลอกคำสั่งติดตั้งอัตโนมัติ (<strong>แบบ curl</strong> หรือ <strong>แบบ wget</strong> ตามตัวที่เลือกใช้) ไปวางในบรรทัดว่างแล้วกด <strong>Enter</strong></li>
+              <li>ระบบจะดาวน์โหลด, แตกไฟล์ลง <code>~/CCTV-Monitor</code>, ติดตั้ง AI YOLO11n และสร้างไอคอน Desktop ให้อัตโนมัติ (รัน <code>~/CCTV-Monitor/install-service.sh</code> และ <code>setup-vpn.sh</code> เพิ่มได้ทันที)</li>
+            </ol>
+            <div class="trouble-box">
+              <h4>วิธีแก้ปัญหาที่พบบ่อยเวลาติดตั้งบน Linux</h4>
+              <ul>
+                <li><strong>ขึ้นข้อความ <code>Caution: You are using the Snap version of curl</code>:</strong> ไม่ใช่ Error ค่ะ แต่ <code>curl</code> รุ่น Snap มีข้อจำกัดการเข้าถึงไฟล์ แนะนำให้ใช้คำสั่ง <strong>แบบ wget</strong> แทน หรือสลับเป็น curl ปกติด้วย <code>sudo snap remove curl && sudo apt update && sudo apt install -y curl</code></li>
+                <li><strong>ขึ้น <code>bash: cctv-install.run...: No such file or directory</code>:</strong> มักเกิดจากการวางคำสั่งซ้อนต่อท้ายชื่อไฟล์เดิม (เช่น <code>cctv-install.runsudo</code>) หากไฟล์โหลดเสร็จแล้วให้พิมพ์แค่ <code>bash cctv-install.run</code> แล้วกด Enter หรือกดคัดลอกคำสั่งใหม่วางในบรรทัดว่างค่ะ</li>
+                <li><strong>เครื่องยังไม่มีทั้ง <code>curl</code> และ <code>wget</code>:</strong> ใช้ตัวจัดการแพ็กเกจของระบบลงก่อน เช่น Ubuntu/Debian ใช้ <code>sudo apt install -y curl wget</code>, Fedora/CentOS ใช้ <code>sudo dnf install -y curl wget</code> หรือ <code>sudo yum install -y curl wget</code></li>
+              </ul>
+            </div>
+          </div>
           <div style="display:grid;gap:12px;">
             <div class="code-box">
               <div class="code-bar">
@@ -1205,8 +1317,8 @@ python -m venv .venv
 sudo apt update && sudo apt install -y curl
 sudo apt update && sudo apt install -y wget
 
-# Fedora / RHEL:  sudo dnf install -y curl wget
-# Arch Linux:     sudo pacman -Sy --noconfirm curl wget</pre>
+# Fedora / RHEL / CentOS:  sudo dnf install -y curl wget  (หรือ yum)
+# Arch Linux:              sudo pacman -Sy --noconfirm curl wget</pre>
             </div>
             <div class="code-box">
               <div class="code-bar">
@@ -1217,17 +1329,17 @@ sudo apt update && sudo apt install -y wget
             </div>
             <div class="code-box">
               <div class="code-bar">
-                <span>วิธีที่ 2 — ติดตั้งอัตโนมัติด้วย wget</span>
+                <span>วิธีที่ 2 — ติดตั้งอัตโนมัติด้วย wget (แนะนำหากติดคำเตือน Snap curl)</span>
                 <button type="button" class="copy-btn" data-copy-target="code-lin-wget">คัดลอก wget</button>
               </div>
               <pre id="code-lin-wget">wget -qO cctv-install.run https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Linux-Installer.run && bash cctv-install.run</pre>
             </div>
             <div class="code-box">
               <div class="code-bar">
-                <span>วิธีที่ 3 — ติดตั้งแบบแพ็กเกจ .deb (Ubuntu / Debian / Mint)</span>
-                <button type="button" class="copy-btn" data-copy-target="code-lin-deb">คัดลอก .deb</button>
+                <span>แก้คำเตือน Snap curl (ลบ Snap curl แล้วลง curl ปกติของ Ubuntu)</span>
+                <button type="button" class="copy-btn" data-copy-target="code-lin-fixsnap">คัดลอกคำสั่งแก้</button>
               </div>
-              <pre id="code-lin-deb">wget -qO cctv-monitor.deb https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/cctv-monitor_1.0.0_all.deb && sudo apt install -y ./cctv-monitor.deb</pre>
+              <pre id="code-lin-fixsnap">sudo snap remove curl && sudo apt update && sudo apt install -y curl</pre>
             </div>
           </div>
         </div>
@@ -1292,6 +1404,17 @@ sudo apt update && sudo apt install -y wget
         </div>
 
         <div class="faq-list" id="faq-list">
+          <details class="faq-item" data-keywords="linux snap curl wget no such file cctv-install runsudo แก้ปัญหา">
+            <summary>
+              <span>บน Linux ขึ้นคำเตือน Snap curl หรือแจ้งว่า No such file or directory แก้อย่างไร?</span>
+              <svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p style="margin:0 0 8px;"><strong>1. หากขึ้น <code>Caution: You are using the Snap version of curl</code>:</strong> ไม่ใช่ข้อผิดพลาดค่ะ แต่ <code>curl</code> ที่ลงผ่าน Snap มีข้อจำกัด sandbox แนะนำให้ใช้คำสั่ง <strong>wget</strong> แทน หรือลบ Snap curl แล้วลงตัวปกติด้วย <code>sudo snap remove curl && sudo apt update && sudo apt install -y curl</code></p>
+              <p style="margin:0;"><strong>2. หากขึ้น <code>bash: cctv-install.run...: No such file or directory</code>:</strong> เกิดจากการวางคำสั่งเก่าต่อท้ายชื่อไฟล์เดิม (เช่น <code>cctv-install.runsudo</code>) หากไฟล์โหลดมาแล้วให้พิมพ์แค่ <code>bash cctv-install.run</code> หรือกดปุ่มคัดลอกคำสั่งใหม่แล้ววางลงบรรทัดว่างค่ะ</p>
+            </div>
+          </details>
+
           <details class="faq-item" data-keywords="พอร์ต 8088 firewall ปลอดภัย vpn">
             <summary>
               <span>เปิดพอร์ต Firewall 8088 ทิ้งไว้ตลอดเวลาปลอดภัยไหม?</span>
@@ -1348,6 +1471,31 @@ sudo apt update && sudo apt install -y wget
     </div>
   </footer>
 
+  <!-- Enlarged QR Code Popup Modal -->
+  <div class="qr-modal-backdrop" id="qr-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="qr-modal">
+      <div class="qr-modal-head">
+        <h3 id="qr-modal-title" data-i18n="qrModalTitle">สแกน QR ดาวน์โหลดแอป Android</h3>
+        <button type="button" class="icon-btn" id="close-qr-modal" aria-label="ปิดหน้าต่างขยาย QR Code">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="qr-modal-big">
+        <img src="assets/qr-apk-release.svg" alt="QR Code ขนาดใหญ่สำหรับดาวน์โหลด CCTV-Monitor-Mobile.apk" width="252" height="252" />
+      </div>
+      <p class="qr-modal-note" data-i18n="qrModalNote">
+        เปิดกล้องมือถือ Android ส่องที่ QR Code นี้เพื่อดาวน์โหลดไฟล์ <strong>CCTV-Monitor-Mobile.apk</strong> (9.56 MB) ลงเครื่องแล้วแตะติดตั้งได้ทันที
+      </p>
+      <div class="dl-actions">
+        <a class="btn btn-primary" href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Mobile.apk">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span data-i18n="dlAndBtn">ดาวน์โหลด Android (.apk)</span>
+        </a>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-qr-modal-btn" data-i18n="closeBtn">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1365,13 +1513,13 @@ sudo apt update && sudo apt install -y wget
           dlTitle: 'เลือกดาวน์โหลดไฟล์ติดตั้งตามอุปกรณ์', dlSub: 'ทุกไฟล์เชื่อมต่อตรงจาก GitHub Releases v1.0.0 ดาวน์โหลดเร็วและตรวจสอบความถูกต้องได้',
           fAll: 'ทั้งหมด (3 ชุด)',
           winTitle: 'ชุดโปรแกรม Windows', winDesc: 'หน้าจอภาษาไทยตัวใหญ่ใช้งานง่าย ค้นหากล้องอัตโนมัติ เปิดภาพสดผ่าน VLC พับเก็บเบื้องหลังพร้อมป้ายสถานะมุมขวาล่าง และมี QR Code เชื่อมมือถือในตัว',
-          winF1: 'รันทันทีผ่าน CctvMonitor.exe พร้อมไอคอนหน้าจอ', winF2: 'AI YOLO11n + แจ้งเตือนภาพและคลิป H.264 เข้า Telegram', winF3: 'เซิร์ฟเวอร์ดูผ่านมือถือ + แถม APK สำหรับสแกน QR ในชุด', dlWinBtn: 'ดาวน์โหลด Windows (.zip)',
+          winF1: 'เลือกได้ทั้งไฟล์ .exe (กดติดตั้งอัตโนมัติ) หรือ .zip (แตกไฟล์เอง)', winF2: 'AI YOLO11n + แจ้งเตือนภาพและคลิป H.264 เข้า Telegram', winF3: 'เซิร์ฟเวอร์ดูผ่านมือถือ + แถม APK สำหรับสแกน QR ในชุด', dlWinExeBtn: '.exe (ติดตั้งเอง)', dlWinZipBtn: '.zip (แตกไฟล์)',
           linTitle: 'ติดตั้ง Linux ผ่าน Terminal (ไม่ต้องใช้ Chrome)', linDesc: 'รองรับ Linux ทุกตัว (รวมถึงเครื่องที่ดาวน์โหลดผ่าน Chrome ไม่ได้) แค่เปิด Terminal แล้ววางคำสั่งด้านล่าง ระบบจะดาวน์โหลด แตกไฟล์ และติดตั้ง AI ให้ครบอัตโนมัติ',
           linF1: '1. เปิดหน้าต่าง Terminal บน Linux (กด Ctrl + Alt + T)', linF2: '2. ถ้าเครื่องยังไม่มี curl หรือ wget ให้ลงตัวใดตัวหนึ่งก่อนจากกล่องด้านล่าง', linF3: '3. วางคำสั่งติดตั้งอัตโนมัติแล้วกด Enter (ลง AI + ไอคอนหน้าจอครบ)',
           linPrepTitle: 'ขั้นเตรียมเครื่อง (เลือกติดตั้ง curl หรือ wget หากยังไม่มี):', copyCurlPrep: 'คัดลอก', copyWgetPrep: 'คัดลอก',
           linCmdLbl: 'คำสั่งติดตั้งอัตโนมัติ (วางใน Terminal แล้วกด Enter):', dlLinCurlBtn: 'คัดลอกคำสั่งติดตั้ง (curl)', dlLinWgetBtn: 'คัดลอกคำสั่งสำรอง (wget กรณีไม่มี curl)',
           andTitle: 'แอปดูกล้องบนมือถือ Android', andDesc: 'แอป Material 3 ใช้งานง่าย ดูภาพสดและคลิปย้อนหลังผ่านมือถือได้ทุกที่ พร้อมปุ่มสแกน QR Code จากหน้าจอคอมเพื่อเชื่อมต่อทั้ง Wi-Fi บ้านและ VPN ในครั้งเดียว',
-          qrTitle: 'สแกนโหลด APK ลงมือถือได้เลย', qrSub: 'เปิดกล้องมือถือส่องคิวอาร์โค้ดนี้เพื่อดาวน์โหลดไฟล์ติดตั้งทันที', dlAndBtn: 'ดาวน์โหลด Android (.apk)',
+          qrTitle: 'สแกนโหลด APK ลงมือถือได้เลย', qrSub: 'เปิดกล้องมือถือส่องคิวอาร์โค้ดนี้เพื่อดาวน์โหลดไฟล์ติดตั้งทันที', qrZoomHint: 'คลิกที่ QR เพื่อขยายใหญ่', qrModalTitle: 'สแกน QR ดาวน์โหลดแอป Android', qrModalNote: 'เปิดกล้องมือถือ Android ส่องที่ QR Code นี้เพื่อดาวน์โหลดไฟล์ <strong>CCTV-Monitor-Mobile.apk</strong> (9.56 MB) ลงเครื่องแล้วแตะติดตั้งได้ทันที', closeBtn: 'ปิดหน้าต่าง', dlAndBtn: 'ดาวน์โหลด Android (.apk)',
           emptyMsg: 'ไม่พบรายการที่ตรงกับคำค้นหา ลองพิมพ์คำอื่น เช่น Windows, Linux, APK หรือ VPN',
           ex1Title: 'คู่มือการใช้งานแบบมีภาพประกอบ', ex1Sub: 'สอนตั้งค่าทีละขั้นตอน + คำอธิบายทุกปุ่ม (ภาษาไทย)',
           ex2Title: 'เครื่องมือสแกนหากล้อง LAN Scanner', ex2Sub: 'CctvScanner.ps1 ค้นหา IP กล้องและพอร์ต RTSP/ONVIF',
@@ -1379,7 +1527,7 @@ sudo apt update && sudo apt install -y wget
           instTitle: 'วิธีติดตั้งทีละขั้นตอน (กดคัดลอกคำสั่งได้ทันที)', instSub: 'เลือกแพลตฟอร์มที่คุณใช้งานเพื่อดูขั้นตอนและคำสั่งเริ่มต้น',
           specTitle: 'สเปกเครื่องที่แนะนำ (ประหยัดทรัพยากร)', specSub: 'ใช้ตัวกรองความเคลื่อนไหวก่อนส่งวิเคราะห์ AI ทำให้เครื่องกิน CPU ต่ำมากในเวลาปกติ',
           faqTitle: 'คำถามที่พบบ่อย', faqSub: 'รวมคำตอบที่ใช้งานจริงทั้งเรื่องการเปิดพอร์ต ความปลอดภัย และการใช้งานมือถือ',
-          ctaWin: 'ดาวน์โหลดสำหรับ Windows (4.83 MB)', ctaLin: 'ดูคำสั่งติดตั้ง Linux ผ่าน Terminal', ctaAnd: 'ดาวน์โหลด Android APK (9.56 MB)',
+          ctaWin: 'ดาวน์โหลดตัวติดตั้ง Windows (.exe • 4.85 MB)', ctaLin: 'ดูคำสั่งติดตั้ง Linux ผ่าน Terminal', ctaAnd: 'ดาวน์โหลด Android APK (9.56 MB)',
           recTag: 'แนะนำสำหรับเครื่องนี้', copied: 'คัดลอกคำสั่งเรียบร้อย — วางใน Terminal แล้วกด Enter ได้เลย'
         },
         en: {
@@ -1393,13 +1541,13 @@ sudo apt update && sudo apt install -y wget
           dlTitle: 'Choose Your Platform Package', dlSub: 'Direct high-speed downloads served straight from GitHub Releases v1.0.0',
           fAll: 'All (3 Packages)',
           winTitle: 'Windows Desktop Suite', winDesc: 'Large-text Thai GUI with automatic ONVIF camera discovery, VLC live streaming, floating background status pill, and dual QR mobile pairing.',
-          winF1: 'One-click launch via CctvMonitor.exe + desktop shortcut', winF2: 'YOLO11n AI + H.264 photo & video Telegram alerts', winF3: 'Built-in mobile HTTP server + bundled APK QR download', dlWinBtn: 'Download Windows (.zip)',
+          winF1: 'Choose 1-click auto-installer (.exe) or portable archive (.zip)', winF2: 'YOLO11n AI + H.264 photo & video Telegram alerts', winF3: 'Built-in mobile HTTP server + bundled APK QR download', dlWinExeBtn: '.exe (Installer)', dlWinZipBtn: '.zip (Portable)',
           linTitle: 'Linux Terminal Install (No Chrome Needed)', linDesc: 'Works on every Linux distro (including minimal/server setups without browser downloads). Open Terminal, paste one command below, and press Enter for full auto-install.',
           linF1: '1. Open Terminal on Linux (press Ctrl + Alt + T)', linF2: '2. If curl or wget is missing, install either one from the box below first', linF3: '3. Paste the auto-install command & press Enter (installs AI + Desktop icon)',
           linPrepTitle: 'Prerequisite (install curl or wget first if missing):', copyCurlPrep: 'Copy', copyWgetPrep: 'Copy',
           linCmdLbl: 'Auto-install command (paste in Terminal & press Enter):', dlLinCurlBtn: 'Copy Install Command (curl)', dlLinWgetBtn: 'Copy Fallback Command (wget)',
           andTitle: 'Android Mobile Viewer', andDesc: 'Material 3 viewer app for live MJPEG streams and recorded clips anywhere. Scan the desktop QR code once to sync both Home Wi-Fi and Tailscale VPN.',
-          qrTitle: 'Scan to Download APK', qrSub: 'Point your Android camera here to download the installer directly', dlAndBtn: 'Download Android (.apk)',
+          qrTitle: 'Scan to Download APK', qrSub: 'Point your Android camera here to download the installer directly', qrZoomHint: 'Click QR to enlarge', qrModalTitle: 'Scan QR to Download Android APK', qrModalNote: 'Point your Android camera at this QR code to download <strong>CCTV-Monitor-Mobile.apk</strong> (9.56 MB) directly onto your phone.', closeBtn: 'Close', dlAndBtn: 'Download Android (.apk)',
           emptyMsg: 'No matching packages or FAQ found. Try Windows, Linux, APK, or VPN.',
           ex1Title: 'Illustrated Step-by-Step Manual', ex1Sub: 'Setup walkthrough, button guide & architecture overview',
           ex2Title: 'LAN Camera Scanner Utility', ex2Sub: 'CctvScanner.ps1 to discover IP cameras & RTSP/ONVIF ports',
@@ -1407,7 +1555,7 @@ sudo apt update && sudo apt install -y wget
           instTitle: 'Quick Installation Guide', instSub: 'Pick your platform below and copy setup commands in one click',
           specTitle: 'Recommended Hardware', specSub: 'Motion pre-filtering keeps idle CPU usage minimal until movement occurs',
           faqTitle: 'Frequently Asked Questions', faqSub: 'Practical answers on Firewall port 8088, 24/7 operation, and Android APK safety',
-          ctaWin: 'Download for Windows (4.83 MB)', ctaLin: 'View Linux Terminal Install Command', ctaAnd: 'Download Android APK (9.56 MB)',
+          ctaWin: 'Download Windows Installer (.exe • 4.85 MB)', ctaLin: 'View Linux Terminal Install Command', ctaAnd: 'Download Android APK (9.56 MB)',
           recTag: 'Recommended for this device', copied: 'Command copied — paste in Terminal & press Enter'
         }
       };
@@ -1429,7 +1577,7 @@ sudo apt update && sudo apt install -y wget
         const cta = document.getElementById('smart-cta');
         const label = document.getElementById('smart-cta-label');
         const map = {
-          windows: { href: BASE_DL + 'CCTV-Monitor-Windows.zip', key: 'ctaWin', badge: 'badge-windows' },
+          windows: { href: BASE_DL + 'CCTV-Monitor-Windows-Setup.exe', key: 'ctaWin', badge: 'badge-windows' },
           linux:   { href: '#linux-card', key: 'ctaLin', badge: 'badge-linux' },
           android: { href: BASE_DL + 'CCTV-Monitor-Mobile.apk', key: 'ctaAnd', badge: 'badge-android' }
         };
@@ -1535,6 +1683,25 @@ sudo apt update && sudo apt install -y wget
       document.querySelectorAll('[data-copy]').forEach(btn => {
         btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy')));
       });
+
+      // QR Lightbox Modal
+      const qrBackdrop = document.getElementById('qr-modal-backdrop');
+      const openQrBtn = document.getElementById('open-qr-modal');
+      const closeQrBtn = document.getElementById('close-qr-modal');
+      const closeQrBtn2 = document.getElementById('close-qr-modal-btn');
+      function openQrModal() {
+        qrBackdrop.classList.add('open');
+        closeQrBtn.focus();
+      }
+      function closeQrModal() {
+        qrBackdrop.classList.remove('open');
+        openQrBtn.focus();
+      }
+      openQrBtn.addEventListener('click', openQrModal);
+      closeQrBtn.addEventListener('click', closeQrModal);
+      closeQrBtn2.addEventListener('click', closeQrModal);
+      qrBackdrop.addEventListener('click', (e) => { if (e.target === qrBackdrop) closeQrModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && qrBackdrop.classList.contains('open')) closeQrModal(); });
 
       applyLang();
     })();
