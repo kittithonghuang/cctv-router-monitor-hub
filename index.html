@@ -974,39 +974,45 @@
           </article>
 
           <!-- Linux Card -->
-          <article class="dl-card" data-platform="linux" data-keywords="linux ubuntu debian server systemd tar gz zip headless vpn">
+          <article class="dl-card" data-platform="linux" data-keywords="linux ubuntu debian mint server systemd deb run auto install installer tar gz zip headless vpn">
             <div class="card-top">
               <div class="plat-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>
                 </svg>
               </div>
-              <span class="badge" id="badge-linux">Ubuntu / Debian / 24-7</span>
+              <span class="badge" id="badge-linux">ไฟล์เดียวติดตั้งอัตโนมัติ</span>
             </div>
-            <h3 data-i18n="linTitle">แพ็กเกจ Linux Server &amp; GUI</h3>
-            <p class="dl-desc" data-i18n="linDesc">เหมาะสำหรับเปิดเครื่องเซิร์ฟเวอร์เฝ้าระวัง 24 ชั่วโมง ประหยัดสเปก มีสคริปต์ติดตั้งอัตโนมัติครบทั้ง GUI, บริการ systemd และตัวช่วยตั้งค่า Tailscale VPN</p>
+            <h3 data-i18n="linTitle">ตัวติดตั้ง Linux อัตโนมัติ (ไฟล์เดียว)</h3>
+            <p class="dl-desc" data-i18n="linDesc">กดไฟล์เดียวติดตั้งครบอัตโนมัติทั้งแพ็กเกจระบบ AI YOLO11n และไอคอนหน้าจอ มีให้เลือกทั้งไฟล์ .deb (ดับเบิลคลิกบน Ubuntu/Mint/Debian) และไฟล์ .run ใช้ได้ทุก Linux</p>
             <ul class="feat-list">
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="linF1">ติดตั้งคำสั่งเดียวด้วย ./install.sh (พร้อมโมเดล YOLO11n)</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="linF2">รันอัตโนมัติเมื่อเปิดเครื่องด้วย ./install-service.sh</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="linF3">รองรับเปิดดูผ่านมือถือและตั้ง VPN ใน 1 นาที (./setup-vpn.sh)</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="linF1">ไฟล์ .deb ดับเบิลคลิกติดตั้งผ่าน Software Center ได้ทันที</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="linF2">ไฟล์ .run แตกไฟล์+ติดตั้ง AI+สร้างไอคอน Desktop อัตโนมัติในไฟล์เดียว</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="linF3">รองรับเฝ้าระวัง 24 ชม. (systemd) + ตั้งค่า Tailscale VPN ในตัว</span></li>
             </ul>
             <div class="file-meta">
-              <div class="file-meta-row"><span>ไฟล์</span><code>CCTV-Monitor-Linux.tar.gz / .zip</code></div>
-              <div class="file-meta-row"><span>ขนาด</span><code>9.60 MB (รวมโมเดล + APK)</code></div>
+              <div class="file-meta-row"><span>Ubuntu / Debian / Mint</span><code>cctv-monitor_1.0.0_all.deb</code></div>
+              <div class="file-meta-row"><span>ทุก Linux (ไฟล์เดียว)</span><code>CCTV-Monitor-Linux-Installer.run</code></div>
               <div class="file-meta-row">
-                <span>SHA-256 (.tar.gz)</span>
-                <button type="button" class="copy-hash-btn" data-copy="26924680167289a5">26924680… คัดลอก</button>
+                <span>SHA-256 (.deb / .run)</span>
+                <button type="button" class="copy-hash-btn" data-copy="5ea2d5390eeb8384">5ea2d539… คัดลอก</button>
               </div>
             </div>
-            <div class="dl-actions-split">
-              <a class="btn btn-primary btn-sm" href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Linux.tar.gz">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-                <span>.tar.gz</span>
-              </a>
-              <a class="btn btn-secondary btn-sm" href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Linux.zip">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-                <span>.zip</span>
-              </a>
+            <div class="dl-actions">
+              <div class="dl-actions-split">
+                <a class="btn btn-primary btn-sm" href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/cctv-monitor_1.0.0_all.deb">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                  <span>.deb (Ubuntu/Mint)</span>
+                </a>
+                <a class="btn btn-primary btn-sm" href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Linux-Installer.run">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                  <span>.run (ทุก Linux)</span>
+                </a>
+              </div>
+              <div style="display:flex;justify-content:center;gap:14px;font-size:12.5px;color:var(--color-muted-foreground);">
+                <a href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Linux.tar.gz" style="text-decoration:underline;">ไฟล์แตกเอง (.tar.gz)</a>
+                <a href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Linux.zip" style="text-decoration:underline;">ไฟล์แตกเอง (.zip)</a>
+              </div>
             </div>
           </article>
 
@@ -1134,24 +1140,21 @@ python -m venv .venv
 
         <div id="panel-lin" class="install-panel" role="tabpanel" aria-labelledby="tab-lin">
           <ol class="steps-ol">
-            <li>ดาวน์โหลด <strong>CCTV-Monitor-Linux.tar.gz</strong> แล้วแตกไฟล์บนเครื่อง Linux / Ubuntu / Debian</li>
-            <li>รัน <strong>./install.sh</strong> เพื่อสร้างสภาพแวดล้อม Python และติดตั้งไลบรารีอัตโนมัติ</li>
-            <li>ทดสอบเปิดหน้าจอตั้งค่าด้วย <strong>./start.sh</strong> เพื่อใส่รหัสกล้องและ Telegram Token</li>
-            <li>รัน <strong>./install-service.sh</strong> เพื่อให้เฝ้าระวังอัตโนมัติ 24 ชม. และ <strong>./setup-vpn.sh</strong> เพื่อดูจากนอกบ้าน</li>
+            <li><strong>วิธีที่ 1 (ง่ายสุดบน Ubuntu / Linux Mint / Debian):</strong> ดาวน์โหลด <strong>cctv-monitor_1.0.0_all.deb</strong> แล้ว <strong>ดับเบิลคลิกติดตั้ง</strong> จากนั้นกดเปิดแอป <strong>CCTV Router Monitor</strong> จากเมนู (ตั้งค่า AI อัตโนมัติครั้งแรก)</li>
+            <li><strong>วิธีที่ 2 (ไฟล์เดียวใช้ได้ทุก Linux):</strong> ดาวน์โหลด <strong>CCTV-Monitor-Linux-Installer.run</strong> หรือวางคำสั่งบรรทัดเดียวด้านขวาลง Terminal</li>
+            <li>ตัวติดตั้งจะแตกไฟล์ลง <code>~/CCTV-Monitor</code>, ลงไลบรารี AI, สร้างไอคอน Desktop และถามเปิดรัน 24 ชม. ให้อัตโนมัติ</li>
+            <li>ต้องการดูกล้องจากนอกบ้าน รัน <code>~/CCTV-Monitor/setup-vpn.sh</code> เพิ่มได้ทันที</li>
           </ol>
           <div class="code-box">
             <div class="code-bar">
-              <span>Linux Terminal (Ubuntu / Debian)</span>
+              <span>Linux — คำสั่งเดียวติดตั้งอัตโนมัติ (ไม่ต้องแตกไฟล์เอง)</span>
               <button type="button" class="copy-btn" data-copy-target="code-lin">คัดลอก</button>
             </div>
-            <pre id="code-lin">tar -xzf CCTV-Monitor-Linux.tar.gz
-cd CCTV-Monitor-Linux
-chmod +x *.sh
-./install.sh
-./start.sh
-# เปิดรันอัตโนมัติ 24 ชม. + ตั้งค่า VPN นอกบ้าน
-./install-service.sh
-./setup-vpn.sh</pre>
+            <pre id="code-lin"># วิธีที่ 1: รันคำสั่งเดียวติดตั้งอัตโนมัติทุก Linux
+curl -fsSL https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.0.0/CCTV-Monitor-Linux-Installer.run -o cctv-install.run && bash cctv-install.run
+
+# วิธีที่ 2: ติดตั้งไฟล์ .deb บน Ubuntu / Debian / Mint
+sudo apt install ./cctv-monitor_1.0.0_all.deb</pre>
           </div>
         </div>
 
@@ -1289,8 +1292,8 @@ chmod +x *.sh
           fAll: 'ทั้งหมด (3 ชุด)',
           winTitle: 'ชุดโปรแกรม Windows', winDesc: 'หน้าจอภาษาไทยตัวใหญ่ใช้งานง่าย ค้นหากล้องอัตโนมัติ เปิดภาพสดผ่าน VLC พับเก็บเบื้องหลังพร้อมป้ายสถานะมุมขวาล่าง และมี QR Code เชื่อมมือถือในตัว',
           winF1: 'รันทันทีผ่าน CctvMonitor.exe พร้อมไอคอนหน้าจอ', winF2: 'AI YOLO11n + แจ้งเตือนภาพและคลิป H.264 เข้า Telegram', winF3: 'เซิร์ฟเวอร์ดูผ่านมือถือ + แถม APK สำหรับสแกน QR ในชุด', dlWinBtn: 'ดาวน์โหลด Windows (.zip)',
-          linTitle: 'แพ็กเกจ Linux Server &amp; GUI', linDesc: 'เหมาะสำหรับเปิดเครื่องเซิร์ฟเวอร์เฝ้าระวัง 24 ชั่วโมง ประหยัดสเปก มีสคริปต์ติดตั้งอัตโนมัติครบทั้ง GUI, บริการ systemd และตัวช่วยตั้งค่า Tailscale VPN',
-          linF1: 'ติดตั้งคำสั่งเดียวด้วย ./install.sh (พร้อมโมเดล YOLO11n)', linF2: 'รันอัตโนมัติเมื่อเปิดเครื่องด้วย ./install-service.sh', linF3: 'รองรับเปิดดูผ่านมือถือและตั้ง VPN ใน 1 นาที (./setup-vpn.sh)',
+          linTitle: 'ตัวติดตั้ง Linux อัตโนมัติ (ไฟล์เดียว)', linDesc: 'กดไฟล์เดียวติดตั้งครบอัตโนมัติทั้งแพ็กเกจระบบ AI YOLO11n และไอคอนหน้าจอ มีให้เลือกทั้งไฟล์ .deb (ดับเบิลคลิกบน Ubuntu/Mint/Debian) และไฟล์ .run ใช้ได้ทุก Linux',
+          linF1: 'ไฟล์ .deb ดับเบิลคลิกติดตั้งผ่าน Software Center ได้ทันที', linF2: 'ไฟล์ .run แตกไฟล์+ติดตั้ง AI+สร้างไอคอน Desktop อัตโนมัติในไฟล์เดียว', linF3: 'รองรับเฝ้าระวัง 24 ชม. (systemd) + ตั้งค่า Tailscale VPN ในตัว',
           andTitle: 'แอปดูกล้องบนมือถือ Android', andDesc: 'แอป Material 3 ใช้งานง่าย ดูภาพสดและคลิปย้อนหลังผ่านมือถือได้ทุกที่ พร้อมปุ่มสแกน QR Code จากหน้าจอคอมเพื่อเชื่อมต่อทั้ง Wi-Fi บ้านและ VPN ในครั้งเดียว',
           qrTitle: 'สแกนโหลด APK ลงมือถือได้เลย', qrSub: 'เปิดกล้องมือถือส่องคิวอาร์โค้ดนี้เพื่อดาวน์โหลดไฟล์ติดตั้งทันที', dlAndBtn: 'ดาวน์โหลด Android (.apk)',
           emptyMsg: 'ไม่พบรายการที่ตรงกับคำค้นหา ลองพิมพ์คำอื่น เช่น Windows, Linux, APK หรือ VPN',
@@ -1300,7 +1303,7 @@ chmod +x *.sh
           instTitle: 'วิธีติดตั้งทีละขั้นตอน (กดคัดลอกคำสั่งได้ทันที)', instSub: 'เลือกแพลตฟอร์มที่คุณใช้งานเพื่อดูขั้นตอนและคำสั่งเริ่มต้น',
           specTitle: 'สเปกเครื่องที่แนะนำ (ประหยัดทรัพยากร)', specSub: 'ใช้ตัวกรองความเคลื่อนไหวก่อนส่งวิเคราะห์ AI ทำให้เครื่องกิน CPU ต่ำมากในเวลาปกติ',
           faqTitle: 'คำถามที่พบบ่อย', faqSub: 'รวมคำตอบที่ใช้งานจริงทั้งเรื่องการเปิดพอร์ต ความปลอดภัย และการใช้งานมือถือ',
-          ctaWin: 'ดาวน์โหลดสำหรับ Windows (4.83 MB)', ctaLin: 'ดาวน์โหลดสำหรับ Linux (.tar.gz • 9.60 MB)', ctaAnd: 'ดาวน์โหลด Android APK (9.56 MB)',
+          ctaWin: 'ดาวน์โหลดสำหรับ Windows (4.83 MB)', ctaLin: 'ดาวน์โหลดตัวติดตั้ง Linux ไฟล์เดียว (.run • 9.61 MB)', ctaAnd: 'ดาวน์โหลด Android APK (9.56 MB)',
           recTag: 'แนะนำสำหรับเครื่องนี้', copied: 'คัดลอกเรียบร้อยแล้ว'
         },
         en: {
@@ -1315,8 +1318,8 @@ chmod +x *.sh
           fAll: 'All (3 Packages)',
           winTitle: 'Windows Desktop Suite', winDesc: 'Large-text Thai GUI with automatic ONVIF camera discovery, VLC live streaming, floating background status pill, and dual QR mobile pairing.',
           winF1: 'One-click launch via CctvMonitor.exe + desktop shortcut', winF2: 'YOLO11n AI + H.264 photo & video Telegram alerts', winF3: 'Built-in mobile HTTP server + bundled APK QR download', dlWinBtn: 'Download Windows (.zip)',
-          linTitle: 'Linux Server &amp; GUI Package', linDesc: 'Built for 24/7 low-power home servers with automated install.sh, Tkinter GUI, systemd background daemon, and 1-minute Tailscale VPN setup.',
-          linF1: 'One-command install via ./install.sh (YOLO11n included)', linF2: 'Auto-start 24/7 monitoring with ./install-service.sh', linF3: 'Mobile viewer server + VPN script (./setup-vpn.sh)',
+          linTitle: 'Linux Auto-Installer (Single File)', linDesc: 'One-file automated installation with system packages, YOLO11n AI, and Desktop launcher — available as double-click .deb (Ubuntu/Debian/Mint) or universal .run installer.',
+          linF1: 'Double-click .deb installer for Ubuntu / Debian / Linux Mint', linF2: 'Universal .run single-file self-extracting auto-installer', linF3: 'Includes 24/7 systemd service & 1-minute Tailscale VPN setup',
           andTitle: 'Android Mobile Viewer', andDesc: 'Material 3 viewer app for live MJPEG streams and recorded clips anywhere. Scan the desktop QR code once to sync both Home Wi-Fi and Tailscale VPN.',
           qrTitle: 'Scan to Download APK', qrSub: 'Point your Android camera here to download the installer directly', dlAndBtn: 'Download Android (.apk)',
           emptyMsg: 'No matching packages or FAQ found. Try Windows, Linux, APK, or VPN.',
@@ -1326,7 +1329,7 @@ chmod +x *.sh
           instTitle: 'Quick Installation Guide', instSub: 'Pick your platform below and copy setup commands in one click',
           specTitle: 'Recommended Hardware', specSub: 'Motion pre-filtering keeps idle CPU usage minimal until movement occurs',
           faqTitle: 'Frequently Asked Questions', faqSub: 'Practical answers on Firewall port 8088, 24/7 operation, and Android APK safety',
-          ctaWin: 'Download for Windows (4.83 MB)', ctaLin: 'Download for Linux (.tar.gz • 9.60 MB)', ctaAnd: 'Download Android APK (9.56 MB)',
+          ctaWin: 'Download for Windows (4.83 MB)', ctaLin: 'Download Linux 1-File Installer (.run • 9.61 MB)', ctaAnd: 'Download Android APK (9.56 MB)',
           recTag: 'Recommended for this device', copied: 'Copied to clipboard'
         }
       };
@@ -1349,7 +1352,7 @@ chmod +x *.sh
         const label = document.getElementById('smart-cta-label');
         const map = {
           windows: { file: 'CCTV-Monitor-Windows.zip', key: 'ctaWin', badge: 'badge-windows' },
-          linux:   { file: 'CCTV-Monitor-Linux.tar.gz', key: 'ctaLin', badge: 'badge-linux' },
+          linux:   { file: 'CCTV-Monitor-Linux-Installer.run', key: 'ctaLin', badge: 'badge-linux' },
           android: { file: 'CCTV-Monitor-Mobile.apk', key: 'ctaAnd', badge: 'badge-android' }
         };
         const info = map[detected];
