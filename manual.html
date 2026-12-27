@@ -51,7 +51,7 @@
     <div class="flow-list">
       <div class="flow-item"><span class="step-badge">สเต็ป 1.1</span><div>เสียบปลั๊กไฟเลี้ยงกล้อง และต่อสาย LAN จากกล้องเข้าช่องหลัง <b>เราเตอร์ NT</b> (เราเตอร์จะแจก IP ให้กล้องอัตโนมัติ)</div></div>
       <div class="flow-item"><span class="step-badge">สเต็ป 1.2</span><div>ดับเบิลคลิกไอคอน <b>CCTV Router Monitor</b> บนหน้าจอ Desktop — โปรแกรมจะสแกนและใส่กล้องที่เจอลงช่องว่างให้อัตโนมัติ (ถ้ามีกล้องเพิ่มกด <b>ค้นหากล้องอัตโนมัติ</b> หรือกด <b>+ เพิ่มกล้อง</b>)</div></div>
-      <div class="flow-item"><span class="step-badge">สเต็ป 1.3</span><div>กดปุ่ม <b>ตั้งค่า</b> บนการ์ดกล้อง → ใส่ชื่อผู้ใช้และรหัสผ่านของกล้อง → กด <b>บันทึก</b> (ถ้าอยากให้บันทึกวิดีโอต่อเนื่องตลอดเวลา ให้ติ๊กถูกช่องบันทึกต่อเนื่องไว้ด้วย)</div></div>
+      <div class="flow-item"><span class="step-badge">สเต็ป 1.3</span><div>กดปุ่ม <b>ตั้งค่า</b> บนการ์ดกล้อง → ใส่ชื่อผู้ใช้และรหัสผ่านของกล้อง → กด <b>บันทึก</b><br>• หากต้องการ <b>บันทึกวิดีโอต่อเนื่องตลอด 24 ชม.</b> ให้ติ๊กถูกช่อง <b>บันทึกวิดีโอต่อเนื่องลงเครื่องตลอดเวลา (แบ่งไฟล์ทุก 10 นาที)</b> ในหน้าตั้งค่ากล้องแล้วกดบันทึก ระบบจะเริ่มบันทึก H.264 ทันทีและตัดไฟล์อัตโนมัติทุก 10 นาที</div></div>
       <div class="flow-item"><span class="step-badge g">สเต็ป 1.4</span><div>กดปุ่มสีน้ำเงิน <b>ดูภาพสด</b> เพื่อดูภาพแบบเรียลไทม์ผ่านโปรแกรม <b>VLC</b> (เสถียรสุด ไม่หน่วง หากยังไม่ได้ลง VLC โปรแกรมจะถามให้กดติดตั้งฟรีอัตโนมัติ)</div></div>
       <div class="flow-item"><span class="step-badge g">สเต็ป 1.5</span><div>กดปุ่มสีเขียว <b>ตรวจจับคน</b> เพื่อเริ่มระบบ AI วิเคราะห์คน + อัดคลิป 10 วินาที + ส่งแจ้งเตือน Telegram แล้วกดปุ่ม <b>พับเก็บมุมจอ</b> เพื่อให้ทำงานเบื้องหลังต่อได้ทันที</div></div>
     </div>
@@ -77,6 +77,7 @@
       <div class="flow-item"><span class="step-badge">สเต็ป 3.2</span><div>กด <b>เปิดโฟลเดอร์ดูภาพและคลิปที่บันทึกไว้ตอนนี้</b> เพื่อดูย้อนหลัง หรือกด <b>เปลี่ยนโฟลเดอร์...</b> เพื่อเลือกไดรฟ์/ฮาร์ดดิสก์ที่ต้องการ</div></div>
       <div class="flow-item"><span class="step-badge">สเต็ป 3.3</span><div>กำหนดจำนวนวันลบไฟล์เก่าอัตโนมัติ (เช่น <code>7</code> หรือ <code>30</code> วัน, ใส่ <code>0</code> = เก็บไว้ตลอด) แล้วกด <b>บันทึกการตั้งค่า</b></div></div>
     </div>
+    <div class="note"><b>โครงสร้างโฟลเดอร์ไฟล์บันทึกรายวัน (แยกชัดเจนอัตโนมัติใน <code>recordings/YYYY-MM-DD/</code>):</b><br>• โฟลเดอร์ <b><code>แจ้งเตือนตรวจพบคน/</code></b> — เก็บภาพนิ่งและคลิปเหตุการณ์ตรวจพบคน พร้อมวัน-เวลาเริ่มถึงจบ<br>• โฟลเดอร์ <b><code>บันทึกตลอดเวลา/</code></b> — เก็บคลิป H.264 บันทึกต่อเนื่อง 24 ชม. แบ่งไฟล์ทุก 10 นาที ระบุเวลาเริ่ม–จบชัดเจน</div>
   </div>
 
   <!-- Step 4: Mobile App + VPN -->
@@ -127,11 +128,11 @@
 
   <!-- Step 5: Linux -->
   <div class="card">
-    <h2><span class="num">5</span> ขั้นตอนติดตั้งลงเครื่อง Linux (เปิดรัน 24 ชม. อัตโนมัติ)</h2>
+    <h2><span class="num">5</span> ขั้นตอนติดตั้ง / อัปเดตลงเครื่อง Linux (เปิดรัน 24 ชม. อัตโนมัติ)</h2>
     <div class="flow-list">
-      <div class="flow-item"><span class="step-badge">สเต็ป 5.1</span><div>ก๊อปปี้ไฟล์ <code>CCTV-Monitor-Linux.tar.gz</code> จากหน้า Desktop ไปวางในเครื่อง Linux</div></div>
-      <div class="flow-item"><span class="step-badge">สเต็ป 5.2</span><div>เปิด Terminal แล้วพิมพ์: <code>tar -xzf CCTV-Monitor-Linux.tar.gz &amp;&amp; cd CCTV-Monitor-Linux &amp;&amp; ./install.sh</code></div></div>
-      <div class="flow-item"><span class="step-badge g">สเต็ป 5.3</span><div>เปิดหน้าจอควบคุมด้วย <code>./start.sh</code> หรือรัน <code>./install-service.sh</code> ให้ตรวจจับคนอัตโนมัติ 24 ชม. ทันทีที่เปิดเครื่อง และรัน <code>./setup-vpn.sh</code> เพื่อเปิด VPN เข้าบ้าน</div></div>
+      <div class="flow-item"><span class="step-badge">สเต็ป 5.1</span><div>เปิดหน้าต่าง <b>Terminal</b> (กด <code>Ctrl + Alt + T</code>) — หากยังไม่มี <code>wget</code> หรือ <code>curl</code> ให้ติดตั้งก่อนด้วย <code>sudo apt update &amp;&amp; sudo apt install -y wget</code></div></div>
+      <div class="flow-item"><span class="step-badge">สเต็ป 5.2</span><div>วางคำสั่งติดตั้งอัตโนมัติ 1 บรรทัด (เก็บ <code>config.json</code> เดิมให้อัตโนมัติเมื่ออัปเดต):<br><code>wget -qO cctv-install.run https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.1.0/CCTV-Monitor-Linux-Installer.run &amp;&amp; bash cctv-install.run</code></div></div>
+      <div class="flow-item"><span class="step-badge g">สเต็ป 5.3</span><div>เปิดหน้าจอโปรแกรมจากไอคอน Desktop หรือ <code>~/CCTV-Monitor/start.sh</code> — ในปุ่ม <b>VPN / 24 ชม.</b> สามารถคลุมดำหรือกดปุ่ม <b>คัดลอก</b> คำสั่ง <code>./setup-vpn.sh</code> (Tailscale VPN) และ <code>./install-service.sh</code> (รัน 24 ชม.) ไปวางใน Terminal ได้ทันที</div></div>
     </div>
   </div>
 
@@ -198,8 +199,9 @@
       <div class="btn-doc"><span class="pill p-green">+ เพิ่มกล้อง</span><div>เพิ่มช่องกล้องตัวที่ 5, 6, 7... ได้ไม่จำกัด</div></div>
       <div class="btn-doc"><span class="pill p-gray">VPN / สาย LAN</span><div>ติดตั้งและแชร์วงบ้านด้วย Tailscale VPN ฟรี หรือตั้ง IP ต่อตรง</div></div>
       <div class="btn-doc"><span class="pill p-blue">ดูภาพสด</span><div>เปิดภาพสดผ่าน VLC เพื่อความลื่นไหลสูงสุด</div></div>
-      <div class="btn-doc"><span class="pill p-green">ตรวจจับคน</span><div>เปิด/หยุด AI ตรวจจับคน + บันทึกคลิป + แจ้งเตือน Telegram</div></div>
-      <div class="btn-doc"><span class="pill p-teal">เปิดดูบนมือถือ</span><div>แสดงลิงก์สำหรับมือถือ + ปุ่มเปิดพอร์ต Firewall 8088</div></div>
+      <div class="btn-doc"><span class="pill p-green">ตรวจจับคน</span><div>เปิด/หยุด AI ตรวจจับคน + บันทึกคลิปแยกโฟลเดอร์ <code>แจ้งเตือนตรวจพบคน/</code> + แจ้งเตือน Telegram</div></div>
+      <div class="btn-doc"><span class="pill p-gray">ตั้งค่า (บนการ์ดกล้อง)</span><div>ตั้งชื่อ/IP/รหัสผ่านกล้อง และติ๊กเปิด-ปิด <b>บันทึกวิดีโอต่อเนื่องตลอดเวลา (แบ่งไฟล์ทุก 10 นาที)</b> แยกเก็บในโฟลเดอร์ <code>บันทึกตลอดเวลา/</code></div></div>
+      <div class="btn-doc"><span class="pill p-teal">เปิดดูบนมือถือ</span><div>แสดง QR Code ดาวน์โหลดแอป + QR ซิงก์เชื่อมต่อ + ปุ่มเปิดพอร์ต Firewall 8088</div></div>
     </div>
     <div class="note">
       <b>ข้อควรทราบสำคัญ:</b><br>
