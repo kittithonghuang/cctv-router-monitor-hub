@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>คู่มือใช้งานและตั้งค่าทีละขั้นตอน (v1.6.2) — CCTV & Router Monitor</title>
+<title>คู่มือใช้งานและตั้งค่าทีละขั้นตอน (v1.6.3) — CCTV & Router Monitor</title>
 <style>
-  :root { --bg:#F0F9FF; --card:#FFFFFF; --item:#F8FAFC; --ink:#0C4A6E; --sub:#475569; --blue:#0369A1; --green:#16A34A; --teal:#0F766E; --amber:#D97706; --red:#DC2626; --border:#BAE6FD; --code-bg:#E0F2FE; --code-ink:#0C4A6E; }
-  html[data-theme="dark"] { --bg:#050E0B; --card:#0B1A15; --item:#06120E; --ink:#F0FDF4; --sub:#A7C4B5; --blue:#4ADE80; --green:#22C55E; --teal:#34D399; --amber:#FBBF24; --red:#F87171; --border:#164E38; --code-bg:#0E3B2B; --code-ink:#A7F3D0; }
-  html[data-theme="dark"] .hero { background:linear-gradient(135deg,#062B1E,#0E3B2B); border-bottom:1px solid #164E38; }
-  html[data-theme="dark"] .step-badge { background:#0E3B2B; color:#86EFAC; }
-  html[data-theme="dark"] .step-badge.r { background:#2A1215; color:#FCA5A5; }
+  :root { --bg:#F1F5F9; --card:#FFFFFF; --item:#F8FAFC; --ink:#0F172A; --sub:#475569; --blue:#0284C7; --green:#16A34A; --teal:#0F766E; --amber:#D97706; --red:#DC2626; --border:#CBD5E1; --code-bg:#E0F2FE; --code-ink:#0369A1; }
+  html[data-theme="dark"] { --bg:#0B1120; --card:#162032; --item:#1E293B; --ink:#F8FAFC; --sub:#94A3B8; --blue:#38BDF8; --green:#22C55E; --teal:#34D399; --amber:#FBBF24; --red:#F87171; --border:#334155; --code-bg:#1E293B; --code-ink:#7DD3FC; }
+  html[data-theme="dark"] .hero { background:linear-gradient(135deg,#0F172A,#1E293B); border-bottom:1px solid #334155; }
+  html[data-theme="dark"] .step-badge { background:#0C4A6E; color:#BAE6FD; }
+  html[data-theme="dark"] .step-badge.g { background:#14532D; color:#86EFAC; }
+  html[data-theme="dark"] .step-badge.t { background:#134E4A; color:#99F6E4; }
+  html[data-theme="dark"] .step-badge.r { background:#450A0A; color:#FCA5A5; }
   html[data-theme="dark"] .note { background:#271D0A; border-color:#78350F; color:#FDE68A; }
-  html[data-theme="dark"] .tip { background:#092A1E; border-color:#166534; color:#A7F3D0; }
+  html[data-theme="dark"] .tip { background:#0F2942; border-color:#0369A1; color:#BAE6FD; }
   * { box-sizing:border-box; font-family:'Segoe UI','Noto Sans Thai',Tahoma,sans-serif; }
   body { margin:0; background:var(--bg); color:var(--ink); line-height:1.7; }
   .hero { background:linear-gradient(135deg,#0369A1,#0284C7); color:#fff; padding:24px 18px; text-align:center; }
@@ -23,7 +25,7 @@
   .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:18px 20px; margin-bottom:16px; box-shadow:0 2px 8px rgba(15,23,42,.05); }
   h2 { margin:0 0 12px; font-size:18px; color:var(--blue); display:flex; align-items:center; gap:10px; line-height:1.4; }
   .num { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:var(--blue); color:#fff; font-weight:700; font-size:14px; flex-shrink:0; }
-  html[data-theme="dark"] .num { color:#052E16; }
+  html[data-theme="dark"] .num { color:#0B1120; }
   .num-g { background:var(--green); } .num-t { background:var(--teal); }
   .flow-list { display:flex; flex-direction:column; gap:10px; }
   .flow-item { display:flex; gap:12px; align-items:flex-start; background:var(--item); border:1px solid var(--border); border-radius:12px; padding:12px 14px; font-size:14.5px; }
@@ -54,7 +56,7 @@
 <div class="hero">
   <h1>คู่มือการใช้งาน CCTV &amp; Router Monitor</h1>
   <p>อ่านง่าย ทำตามได้ทีละขั้นตอน — ครบทั้งมือถือ Android, คอม Windows และ Linux</p>
-  <span class="ver-pill">เวอร์ชันล่าสุด v1.6.2</span>
+  <span class="ver-pill">เวอร์ชันล่าสุด v1.6.3</span>
 </div>
 
 <div class="wrap">
@@ -62,20 +64,20 @@
 
   <!-- Step 1: Mobile App Usage Guide -->
   <div class="card">
-    <h2><span class="num num-g">1</span> วิธีใช้แอปมือถือ “CCTV บ้าน” (v1.6.2)</h2>
+    <h2><span class="num num-g">1</span> วิธีใช้แอปมือถือ “CCTV บ้าน” (v1.6.3)</h2>
     <div class="flow-list">
       <div class="flow-item"><span class="step-badge g">แท็บ กล้องสด</span><div>
-        • แตะที่ภาพกล้องหรือปุ่ม <b>ดูภาพสด</b> เพื่อดูสัญญาณสดด้านบนพร้อม <b>จอยสติ๊ก 360° ด้านล่าง</b><br>
+        • แตะที่ภาพกล้องหรือปุ่ม <b>ดูภาพสด • จอยคุม</b> เพื่อเปิดสัญญาณสดด้านบนพร้อม <b>จอยสติ๊ก 360° ด้านล่าง</b> ทันที<br>
         • <b>จอยสติ๊กคุมกล้อง &amp; ล็อกมุมกล้อง:</b> ลากนิ้วบนวงกลมจอยสติ๊กเพื่อหมุน <b>ขึ้น / ลง / ซ้าย / ขวา</b> พร้อมปุ่ม <b>ซูม+ / ซูม-</b> และปุ่ม <b>ล็อกมุมกล้องตรงนี้</b> เพื่อบันทึกตำแหน่งให้กล้องจับภาพจุดเดิมและกันเผลอโดนหมุน (กด <b>กลับมุมล็อก</b> ได้ทุกเมื่อ)<br>
-        • <b>ปุ่มสลับธีมด่วน (มุมขวาบน):</b> แตะ 1 ครั้งเพื่อสลับ <b>โหมดสว่างสีฟ้า</b> ↔ <b>โหมดกลางคืนสีเขียวเข้ม</b> ได้ทันทีจากทุกหน้า<br>
+        • <b>ปุ่มสลับธีมด่วน (มุมขวาบน):</b> แตะ 1 ครั้งเพื่อสลับ <b>โหมดสว่าง (ธีมขาวสะอาด)</b> ↔ <b>โหมดมืด (ธีมดำถนอมสายตา)</b> ได้ทันทีจากทุกหน้า<br>
         • <b>แตะที่ภาพสด 2 ครั้ง</b> เพื่อขยายเต็มหน้าจอ 100% (แตะ 2 ครั้งอีกทีหรือกดปุ่มย้อนกลับเพื่อออก)
       </div></div>
 
       <div class="flow-item"><span class="step-badge">แท็บ ย้อนหลัง (24 ชม.)</span><div>
-        เลือกหมวด <b>บันทึก 24 ชม. (รวมคลิป)</b> เพื่อดูวิดีโอต่อเนื่องทั้งวันเหมือนคลิปเดียว:<br>
+        เลือกหมวด <b>บันทึก 24 ชม. (รวมคลิป)</b> เพื่อดูวิดีโอต่อเนื่องทั้งวันเหมือนคลิปเดียว (ดูได้ทันทีแม้กำลังบันทึกอยู่):<br>
         • <b>ด้านบน:</b> เลือกวันที่และกล้อง → ดูวิดีโอขนาดใหญ่พร้อมปุ่ม <b>เล่น/หยุด</b>, <b>-15 วิ / +15 วิ</b>, เร่งความเร็ว <b>1x / 2x / 4x</b> และ <b>เต็มจอ</b><br>
-        • <b>ด้านล่าง (แถบเลื่อนเวลา):</b> ลากปุ่มวงกลมสีทอง/ส้มหรือแตะที่แถบสีเพื่อเลื่อนดูภาพตามเวลาจริง<br>
-        &nbsp;&nbsp;– <b>แถบสีเขียว (โหมดมืด) / สีฟ้า (โหมดสว่าง)</b> = มีวิดีโอบันทึก 24 ชม. &nbsp;|&nbsp; <b>แถบสีแดง</b> = ช่วงที่ตรวจพบคน<br>
+        • <b>ด้านล่าง (แถบเลื่อนเวลา + ปุ่มเลือกชั่วโมง):</b> ลากปุ่มสีส้มหรือแตะที่แถบสี/ชั่วโมงที่มีบันทึกเพื่อข้ามเวลาได้ทันที<br>
+        &nbsp;&nbsp;– <b>แถบสีฟ้า</b> = มีวิดีโอบันทึก 24 ชม. &nbsp;|&nbsp; <b>แถบสีแดง</b> = ช่วงที่ตรวจพบคน<br>
         &nbsp;&nbsp;– <b>แถบสีเทาจาง</b> = ไม่มีไฟล์บันทึกในช่วงนั้น (กดไม่ได้เพื่อไม่ให้วิดีโอสะดุด)<br>
         • กดซูมแถบเวลาเป็น <b>24 ชม.</b> / <b>6 ชม.</b> / <b>1 ชม.</b> เพื่อเลื่อนเวลาละเอียดขึ้นได้
       </div></div>
@@ -91,7 +93,7 @@
         • <b>อัปเดตแอปอัตโนมัติ:</b> แสดงทั้ง <b>เวอร์ชันที่ใช้อยู่</b> และ <b>เวอร์ชันล่าสุด</b> มีสวิตช์เปิด/ปิดอัปเดตอัตโนมัติ กดอัปเดตในแอปได้เลยไม่ต้องโหลดใหม่หรือสแกน QR ใหม่<br>
         • <b>ดูกล้องนอกบ้าน (VPN):</b> เมื่อออกนอกบ้าน/ใช้เน็ต 4G/5G ให้กดปุ่มสีทองใหญ่ <b>เชื่อมต่อ / ดาวน์โหลดแอป VPN (Tailscale)</b> เพื่อมุด VPN เข้าบ้านฟรี<br>
         • <b>เปิด Telegram:</b> กดเพื่อข้ามไปเปิดแอป Telegram ดูแชตแจ้งเตือนได้ทันที (ไม่ส่งข้อความทดสอบ)<br>
-        • <b>โหมดกลางคืน / กลางวัน:</b> โหมดกลางคืนใช้ธีมสีเขียวเข้มถนอมสายตา และโหมดกลางวันใช้แถบนำทางกับปุ่มสีฟ้าสว่างคมชัด เปลี่ยนพร้อมกันทั้งแอป
+        • <b>โหมดกลางคืน / กลางวัน:</b> คุมธีมมืด (Midnight Slate ถนอมสายตา) และธีมสว่าง (ขาวสะอาดคมชัด) พร้อมกันทั้งแอปและหน้าคู่มือ
       </div></div>
     </div>
     <div class="tip"><b>วิธีเชื่อมต่อมือถือกับคอมครั้งแรก (ใช้เวลา 5 วินาที):</b> เปิดโปรแกรมบนคอม (Windows หรือ Linux) → กดปุ่ม <b>เปิดดูบนมือถือ</b> → กดปุ่ม <b>เปิดพอร์ต Firewall (8088)</b> 1 ครั้ง → บนมือถือเปิดแอป <b>CCTV บ้าน</b> แตะปุ่ม <b>สแกน QR</b> ส่องคิวอาร์ด้านขวาบนจอคอมได้เลยค่ะ</div>
