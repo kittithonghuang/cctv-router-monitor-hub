@@ -3,86 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>คู่มือใช้งานและตั้งค่าทีละขั้นตอน — CCTV & Router Monitor</title>
+<title>คู่มือใช้งานและตั้งค่าทีละขั้นตอน (v1.6.1) — CCTV & Router Monitor</title>
 <style>
   :root { --bg:#F1F5F9; --card:#FFFFFF; --ink:#0F172A; --sub:#475569; --blue:#2563EB; --green:#16A34A; --teal:#0D9488; --amber:#D97706; --red:#DC2626; --border:#E2E8F0; }
   * { box-sizing:border-box; font-family:'Segoe UI','Noto Sans Thai',Tahoma,sans-serif; }
-  body { margin:0; background:var(--bg); color:var(--ink); line-height:1.65; }
+  body { margin:0; background:var(--bg); color:var(--ink); line-height:1.7; }
   .hero { background:linear-gradient(135deg,#1D4ED8,#0D9488); color:#fff; padding:24px 18px; text-align:center; }
-  .hero h1 { margin:0; font-size:23px; }
-  .hero p { margin:6px 0 0; opacity:.92; font-size:15px; }
-  .wrap { max-width:940px; margin:0 auto; padding:18px 14px 44px; }
-  .section-label { font-size:13px; font-weight:800; letter-spacing:.5px; color:var(--teal); text-transform:uppercase; margin:20px 0 8px 4px; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; margin-bottom:16px; box-shadow:0 2px 8px rgba(15,23,42,.06); }
-  h2 { margin:0 0 12px; font-size:19px; color:var(--blue); display:flex; align-items:center; gap:10px; }
-  .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:var(--blue); color:#fff; font-weight:700; font-size:15px; flex-shrink:0; }
+  .hero h1 { margin:0; font-size:22px; line-height:1.35; }
+  .hero p { margin:6px 0 0; opacity:.94; font-size:14.5px; }
+  .ver-pill { display:inline-block; margin-top:8px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35); padding:3px 12px; border-radius:999px; font-size:12.5px; font-weight:700; }
+  .wrap { max-width:940px; margin:0 auto; padding:18px 14px 48px; }
+  .section-label { font-size:13px; font-weight:800; letter-spacing:.4px; color:var(--teal); margin:22px 0 8px 4px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:18px 20px; margin-bottom:16px; box-shadow:0 2px 8px rgba(15,23,42,.05); }
+  h2 { margin:0 0 12px; font-size:18px; color:var(--blue); display:flex; align-items:center; gap:10px; line-height:1.4; }
+  .num { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:var(--blue); color:#fff; font-weight:700; font-size:14px; flex-shrink:0; }
   .num-g { background:var(--green); } .num-t { background:var(--teal); }
   .flow-list { display:flex; flex-direction:column; gap:10px; }
-  .flow-item { display:flex; gap:12px; align-items:flex-start; background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
-  .step-badge { background:#DBEAFE; color:#1D4ED8; font-weight:800; font-size:13px; padding:4px 10px; border-radius:8px; white-space:nowrap; }
+  .flow-item { display:flex; gap:12px; align-items:flex-start; background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:12px 14px; font-size:14.5px; }
+  @media (max-width:600px) { .flow-item { flex-direction:column; gap:6px; } }
+  .step-badge { background:#DBEAFE; color:#1D4ED8; font-weight:800; font-size:12.5px; padding:4px 10px; border-radius:8px; white-space:nowrap; }
   .step-badge.g { background:#DCFCE7; color:#15803D; }
   .step-badge.t { background:#CCFBF1; color:#0F766E; }
+  .step-badge.r { background:#FEE2E2; color:#B91C1C; }
   .diagram { width:100%; background:#F8FAFC; border:1px solid var(--border); border-radius:14px; padding:12px; margin:12px 0; overflow-x:auto; }
   .diagram svg { width:100%; height:auto; display:block; min-width:520px; }
   .btns-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:10px; }
   .btn-doc { display:flex; align-items:flex-start; gap:10px; background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:12px; font-size:14px; }
   .pill { font-size:12px; font-weight:700; padding:5px 10px; border-radius:8px; color:#fff; white-space:nowrap; }
   .p-blue { background:var(--blue); } .p-teal { background:var(--teal); } .p-green { background:var(--green); } .p-gray { background:#475569; }
-  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:10px; }
-  .step { background:#F8FAFC; border:1px solid var(--border); border-radius:14px; padding:14px; }
-  .step h3 { margin:4px 0 6px; font-size:15px; }
-  .step p { margin:0; font-size:13.5px; color:var(--sub); }
   .note { background:#FEF3C7; border:1px solid #FDE68A; color:#92400E; border-radius:12px; padding:12px 14px; font-size:14px; margin-top:12px; }
-  code { background:#E2E8F0; padding:2px 6px; border-radius:6px; font-family:Consolas,monospace; font-size:13px; color:#0F172A; }
+  .tip { background:#F0FDF4; border:1px solid #BBF7D0; color:#166534; border-radius:12px; padding:12px 14px; font-size:14px; margin-top:12px; }
+  code { background:#E2E8F0; padding:2px 6px; border-radius:6px; font-family:Consolas,monospace; font-size:13px; color:#0F172A; word-break:break-all; }
 </style>
 </head>
 <body>
 <div class="hero">
   <h1>คู่มือการใช้งาน CCTV &amp; Router Monitor</h1>
-  <p>เริ่มจากวิธีตั้งค่าและใช้งานจริงทีละสเต็ป ตามด้วยผังภาพรวมระบบด้านล่าง</p>
+  <p>อ่านง่าย ทำตามได้ทีละขั้นตอน — ครบทั้งมือถือ Android, คอม Windows และ Linux</p>
+  <span class="ver-pill">เวอร์ชันล่าสุด v1.6.1</span>
 </div>
 
 <div class="wrap">
-  <div class="section-label">ส่วนที่ 1 — วิธีตั้งค่าและใช้งานจริงทีละสเต็ป</div>
+  <div class="section-label">ส่วนที่ 1 — วิธีใช้งานแอปมือถือ “CCTV บ้าน” (อ่านเข้าใจใน 1 นาที)</div>
 
-  <!-- Step 1: Connect Cameras -->
+  <!-- Step 1: Mobile App Usage Guide -->
   <div class="card">
-    <h2><span class="num">1</span> ขั้นตอนเชื่อมต่อกล้องและดูภาพสด (ทำบนคอมบ้าน)</h2>
+    <h2><span class="num num-g">1</span> วิธีใช้แอปมือถือ “CCTV บ้าน” (v1.6.1)</h2>
     <div class="flow-list">
-      <div class="flow-item"><span class="step-badge">สเต็ป 1.1</span><div>เสียบปลั๊กไฟเลี้ยงกล้อง และต่อสาย LAN จากกล้องเข้าช่องหลัง <b>เราเตอร์ NT</b> (เราเตอร์จะแจก IP ให้กล้องอัตโนมัติ)</div></div>
-      <div class="flow-item"><span class="step-badge">สเต็ป 1.2</span><div>ดับเบิลคลิกไอคอน <b>CCTV Router Monitor</b> บนหน้าจอ Desktop — โปรแกรมจะสแกนและใส่กล้องที่เจอลงช่องว่างให้อัตโนมัติ (ถ้ามีกล้องเพิ่มกด <b>ค้นหากล้องอัตโนมัติ</b> หรือกด <b>+ เพิ่มกล้อง</b>)</div></div>
-      <div class="flow-item"><span class="step-badge">สเต็ป 1.3</span><div>กดปุ่ม <b>ตั้งค่า</b> บนการ์ดกล้อง → ใส่ชื่อผู้ใช้และรหัสผ่านของกล้อง → กด <b>บันทึก</b><br>• หากต้องการ <b>บันทึกวิดีโอต่อเนื่องตลอด 24 ชม.</b> ให้ติ๊กถูกช่อง <b>บันทึกวิดีโอต่อเนื่องลงเครื่องตลอดเวลา (แบ่งไฟล์ทุก 10 นาที)</b> ในหน้าตั้งค่ากล้องแล้วกดบันทึก ระบบจะเริ่มบันทึก H.264 ทันทีและตัดไฟล์อัตโนมัติทุก 10 นาที</div></div>
-      <div class="flow-item"><span class="step-badge g">สเต็ป 1.4</span><div>กดปุ่มสีน้ำเงิน <b>ดูภาพสด</b> เพื่อดูภาพแบบเรียลไทม์ผ่านโปรแกรม <b>VLC</b> (เสถียรสุด ไม่หน่วง หากยังไม่ได้ลง VLC โปรแกรมจะถามให้กดติดตั้งฟรีอัตโนมัติ)</div></div>
-      <div class="flow-item"><span class="step-badge g">สเต็ป 1.5</span><div>กดปุ่มสีเขียว <b>ตรวจจับคน</b> เพื่อเริ่มระบบ AI วิเคราะห์คน + อัดคลิป 10 วินาที + ส่งแจ้งเตือน Telegram แล้วกดปุ่ม <b>พับเก็บมุมจอ</b> เพื่อให้ทำงานเบื้องหลังต่อได้ทันที</div></div>
+      <div class="flow-item"><span class="step-badge g">แท็บ กล้องสด</span><div>
+        • แตะที่ภาพกล้องหรือปุ่ม <b>ดูภาพสด</b> เพื่อดูสัญญาณสดเรียลไทม์<br>
+        • <b>แตะที่ภาพสด 2 ครั้ง</b> เพื่อขยายเต็มหน้าจอ 100% (แตะ 2 ครั้งอีกทีหรือกดปุ่มย้อนกลับเพื่อออก)<br>
+        • ด้านบนสุดมี <b>แถบสลับเซิร์ฟเวอร์</b> แสดงสถานะ <b>● ออนไลน์ / ✕ ออฟไลน์</b> ของเครื่อง Windows และ Linux ที่เคยเชื่อมต่อ แตะสลับเครื่องได้ทันทีในปุ่มเดียว
+      </div></div>
+
+      <div class="flow-item"><span class="step-badge">แท็บ ย้อนหลัง (24 ชม.)</span><div>
+        เลือกหมวด <b>บันทึก 24 ชม. (รวมคลิป)</b> เพื่อดูวิดีโอต่อเนื่องทั้งวันเหมือนคลิปเดียว:<br>
+        • <b>ด้านบน:</b> เลือกวันที่และกล้อง → ดูวิดีโอขนาดใหญ่พร้อมปุ่ม <b>เล่น/หยุด</b>, <b>-15 วิ / +15 วิ</b>, เร่งความเร็ว <b>1x / 2x / 4x</b> และ <b>เต็มจอ</b><br>
+        • <b>ด้านล่าง (แถบเลื่อนเวลา):</b> ลากปุ่มวงกลมสีเขียวหรือแตะที่แถบสีเพื่อเลื่อนดูภาพตามเวลาจริง<br>
+        &nbsp;&nbsp;– <b>แถบสีฟ้า</b> = มีวิดีโอบันทึก 24 ชม. &nbsp;|&nbsp; <b>แถบสีแดง</b> = ช่วงที่ตรวจพบคน<br>
+        &nbsp;&nbsp;– <b>แถบสีเทาจาง</b> = ไม่มีไฟล์บันทึกในช่วงนั้น (กดไม่ได้เพื่อไม่ให้วิดีโอสะดุด)<br>
+        • กดซูมแถบเวลาเป็น <b>24 ชม.</b> / <b>6 ชม.</b> / <b>1 ชม.</b> เพื่อเลื่อนเวลาละเอียดขึ้นได้
+      </div></div>
+
+      <div class="flow-item"><span class="step-badge r">แท็บ ย้อนหลัง (พบคน)</span><div>
+        เลือกหมวด <b>แจ้งเตือนตรวจพบคน</b> เพื่อดูเหตุการณ์ที่ AI จับคนได้:<br>
+        • แยกแท็บ <b>คลิปพบคน</b> (วิดีโอ MP4) และ <b>ภาพถ่ายพบคน</b> (รูปภาพ JPG) ออกจากกันชัดเจนในหมวดเดียวกัน<br>
+        • กรองตามวันที่หรือชื่อกล้องได้ และทุกใบจะระบุ <b>ชื่อกล้อง</b>, <b>วันที่</b> และ <b>ช่วงเวลาที่ตรวจพบ</b> ชัดเจน
+      </div></div>
+
+      <div class="flow-item"><span class="step-badge t">แท็บ ตั้งค่า</span><div>
+        • <b>สลับเซิร์ฟเวอร์:</b> ดูสถานะออนไลน์/ออฟไลน์ของเครื่อง Linux และ Windows แล้วกดสลับหรือกด <b>เช็กสถานะ</b> ได้ทันที<br>
+        • <b>อัปเดตแอปอัตโนมัติ:</b> แสดงทั้ง <b>เวอร์ชันที่ใช้อยู่</b> และ <b>เวอร์ชันล่าสุด</b> มีสวิตช์เปิด/ปิดอัปเดตอัตโนมัติ กดอัปเดตในแอปได้เลยไม่ต้องโหลดใหม่หรือสแกน QR ใหม่<br>
+        • <b>ดูกล้องนอกบ้าน (VPN):</b> เมื่อออกนอกบ้าน/ใช้เน็ต 4G/5G ให้กดปุ่มสีฟ้าใหญ่ <b>เชื่อมต่อ / ดาวน์โหลดแอป VPN (Tailscale)</b> เพื่อมุด VPN เข้าบ้านฟรี<br>
+        • <b>เปิด Telegram:</b> กดเพื่อข้ามไปเปิดแอป Telegram ดูแชตแจ้งเตือนได้ทันที (ไม่ส่งข้อความทดสอบ)<br>
+        • <b>โหมดกลางคืน / กลางวัน:</b> เปิด-ปิดสวิตช์สลับโหมดมืดถนอมสายตากับโหมดสว่างพร้อมกันทั้งแอป
+      </div></div>
+    </div>
+    <div class="tip"><b>วิธีเชื่อมต่อมือถือกับคอมครั้งแรก (ใช้เวลา 5 วินาที):</b> เปิดโปรแกรมบนคอม (Windows หรือ Linux) → กดปุ่ม <b>เปิดดูบนมือถือ</b> → กดปุ่ม <b>เปิดพอร์ต Firewall (8088)</b> 1 ครั้ง → บนมือถือเปิดแอป <b>CCTV บ้าน</b> แตะปุ่ม <b>สแกน QR</b> ส่องคิวอาร์ด้านขวาบนจอคอมได้เลยค่ะ</div>
+  </div>
+
+  <!-- Step 2: Connect Cameras on PC -->
+  <div class="card">
+    <h2><span class="num">2</span> ขั้นตอนเชื่อมต่อกล้องและบันทึกบนคอม (Windows / Linux)</h2>
+    <div class="flow-list">
+      <div class="flow-item"><span class="step-badge">สเต็ป 2.1</span><div>เสียบปลั๊กไฟกล้องและต่อสาย LAN เข้าหลัง <b>เราเตอร์</b> (เราเตอร์จะแจก IP ให้กล้องอัตโนมัติ)</div></div>
+      <div class="flow-item"><span class="step-badge">สเต็ป 2.2</span><div>เปิดโปรแกรม <b>CCTV Router Monitor</b> บนคอม — ระบบจะสแกนและเพิ่มกล้องให้อัตโนมัติ (หรือกดปุ่ม <b>ค้นหากล้องอัตโนมัติ</b>)</div></div>
+      <div class="flow-item"><span class="step-badge">สเต็ป 2.3</span><div>กดปุ่ม <b>ตั้งค่า</b> บนการ์ดกล้อง → ใส่ชื่อผู้ใช้และรหัสผ่านกล้อง → หากต้องการบันทึกต่อเนื่อง 24 ชม. ให้ติ๊กถูกช่อง <b>บันทึกวิดีโอต่อเนื่องตลอดเวลา (แบ่งไฟล์ทุก 10 นาที)</b> แล้วกดบันทึก</div></div>
+      <div class="flow-item"><span class="step-badge g">สเต็ป 2.4</span><div>กด <b>ดูภาพสด</b> เพื่อเปิดดูภาพลื่น ๆ ผ่าน <b>VLC</b> หรือกดปุ่มสีเขียว <b>ตรวจจับคน</b> เพื่อเปิด AI แจ้งเตือนเข้า Telegram (กด <b>พับเก็บมุมจอ</b> เพื่อให้ทำงานเบื้องหลังได้ตลอด)</div></div>
     </div>
   </div>
 
-  <!-- Step 2: Telegram Setup -->
+  <!-- Step 3: Telegram Setup -->
   <div class="card">
-    <h2><span class="num num-t">2</span> ขั้นตอนตั้งค่าแจ้งเตือน Telegram (ส่งรูป + คลิป 10 วิ + วันเวลาละเอียด)</h2>
+    <h2><span class="num num-t">3</span> ขั้นตอนตั้งค่าแจ้งเตือน Telegram (ทำบนคอม Windows / Linux)</h2>
     <div class="flow-list">
-      <div class="flow-item"><span class="step-badge t">สเต็ป 2.1</span><div>เปิดแอป <b>Telegram</b> บนมือถือ → ค้นหา <code>@BotFather</code> → พิมพ์ <code>/newbot</code> → ตั้งชื่อบอท → คัดลอกรหัส <b>HTTP API Token</b></div></div>
-      <div class="flow-item"><span class="step-badge t">สเต็ป 2.2</span><div>กดเข้าแชตบอทที่เพิ่งสร้าง → กดปุ่ม <b>Start</b> หรือพิมพ์ทักอะไรก็ได้ 1 ครั้ง</div></div>
-      <div class="flow-item"><span class="step-badge t">สเต็ป 2.3</span><div>ในโปรแกรมบนคอม กดปุ่ม <b>แจ้งเตือน Telegram</b> → วาง <b>Bot Token</b> → กดปุ่ม <b>ดึง Chat ID อัตโนมัติ</b></div></div>
-      <div class="flow-item"><span class="step-badge g">สเต็ป 2.4</span><div>กดปุ่ม <b>ทดสอบส่งรูป+คลิป</b> (รอ ~10 วินาที จะมีรูปจริงและคลิปจากกล้อง 1 เด้งเข้ามือถือ) → กด <b>บันทึก</b></div></div>
+      <div class="flow-item"><span class="step-badge t">สเต็ป 3.1</span><div>เปิดแอป <b>Telegram</b> → ค้นหา <code>@BotFather</code> → พิมพ์ <code>/newbot</code> → ตั้งชื่อบอทแล้วคัดลอกรหัส <b>HTTP API Token</b></div></div>
+      <div class="flow-item"><span class="step-badge t">สเต็ป 3.2</span><div>เปิดแชตบอทที่เพิ่งสร้างแล้วกด <b>Start</b> (หรือพิมพ์ทัก 1 ครั้ง)</div></div>
+      <div class="flow-item"><span class="step-badge g">สเต็ป 3.3</span><div>ในโปรแกรมบนคอม กด <b>แจ้งเตือน Telegram</b> → วาง Token → กด <b>ดึง Chat ID อัตโนมัติ</b> → กด <b>ทดสอบส่งรูป+คลิป</b> แล้วกดบันทึก</div></div>
     </div>
-    <div class="note"><b>คำสั่งสั่งงานกล้องจากนอกบ้านผ่านแชต Telegram (ไม่ต้องเปิด VPN):</b> พิมพ์ <code>/snap</code> ขอภาพสดทันที • <code>/clip</code> ขอคลิปสด 10 วินาที • <code>/status</code> เช็กสถานะกล้อง</div>
+    <div class="note"><b>คำสั่งควบคุมระยะไกลผ่านแชต Telegram (ไม่ต้องเปิด VPN):</b> พิมพ์ <code>/snap</code> ขอภาพสด • <code>/clip</code> ขอคลิปสด 10 วินาที • <code>/status</code> เช็กสถานะกล้องทั้งหมด</div>
   </div>
 
-  <!-- Step 3: Save Folder -->
+  <!-- Step 4: Remote VPN & Auto-Update -->
   <div class="card">
-    <h2><span class="num">3</span> ขั้นตอนเลือกโฟลเดอร์เก็บไฟล์บันทึก (ย้ายไปไดรฟ์ D: หรือฮาร์ดดิสก์เสริม)</h2>
-    <div class="flow-list">
-      <div class="flow-item"><span class="step-badge">สเต็ป 3.1</span><div>กดปุ่ม <b>ไฟล์ที่บันทึก</b> บนแถบด้านบนของโปรแกรม</div></div>
-      <div class="flow-item"><span class="step-badge">สเต็ป 3.2</span><div>กด <b>เปิดโฟลเดอร์ดูภาพและคลิปที่บันทึกไว้ตอนนี้</b> เพื่อดูย้อนหลัง หรือกด <b>เปลี่ยนโฟลเดอร์...</b> เพื่อเลือกไดรฟ์/ฮาร์ดดิสก์ที่ต้องการ</div></div>
-      <div class="flow-item"><span class="step-badge">สเต็ป 3.3</span><div>กำหนดจำนวนวันลบไฟล์เก่าอัตโนมัติ (เช่น <code>7</code> หรือ <code>30</code> วัน, ใส่ <code>0</code> = เก็บไว้ตลอด) แล้วกด <b>บันทึกการตั้งค่า</b></div></div>
-    </div>
-    <div class="note"><b>โครงสร้างโฟลเดอร์ไฟล์บันทึกรายวัน (แยกชัดเจนอัตโนมัติใน <code>recordings/YYYY-MM-DD/</code>):</b><br>• โฟลเดอร์ <b><code>แจ้งเตือนตรวจพบคน/</code></b> — เก็บภาพนิ่งและคลิปเหตุการณ์ตรวจพบคน พร้อมวัน-เวลาเริ่มถึงจบ<br>• โฟลเดอร์ <b><code>บันทึกตลอดเวลา/</code></b> — เก็บคลิป H.264 บันทึกต่อเนื่อง 24 ชม. แบ่งไฟล์ทุก 10 นาที ระบุเวลาเริ่ม–จบชัดเจน</div>
-  </div>
-
-  <!-- Step 4: Mobile App + VPN -->
-  <div class="card">
-    <h2><span class="num num-g">4</span> ขั้นตอนดูกล้องเรียลไทม์บนมือถือ (ทั้งในบ้านและนอกบ้าน)</h2>
+    <h2><span class="num num-g">4</span> วิธีดูกล้องนอกบ้าน (Tailscale VPN) และอัปเดตอัตโนมัติ</h2>
     <div class="diagram">
       <svg viewBox="0 0 820 140" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -90,54 +114,44 @@
           <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/></marker>
         </defs>
         <rect x="10" y="18" width="180" height="104" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
-        <text x="100" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">สเต็ป 4.1 (บนคอมบ้าน)</text>
+        <text x="100" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">ขั้นที่ 1 (บนคอมบ้าน)</text>
         <text x="100" y="68" text-anchor="middle" font-size="12" fill="#0F172A">กดปุ่ม VPN / สาย LAN</text>
-        <text x="100" y="88" text-anchor="middle" font-size="12" fill="#0F172A">1. ติดตั้ง Tailscale ฟรี</text>
-        <text x="100" y="106" text-anchor="middle" font-size="11" fill="#475569">2. กด "เปิดแชร์วง LAN"</text>
+        <text x="100" y="88" text-anchor="middle" font-size="12" fill="#0F172A">ลง Tailscale ฟรี</text>
+        <text x="100" y="106" text-anchor="middle" font-size="11" fill="#475569">แล้วล็อกอินบัญชีของคุณ</text>
 
         <line x1="190" y1="70" x2="218" y2="70" stroke="#2563EB" stroke-width="3" marker-end="url(#arr)"/>
 
         <rect x="224" y="18" width="180" height="104" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
-        <text x="314" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">สเต็ป 4.2 (อนุมัติ 1 ครั้ง)</text>
-        <text x="314" y="68" text-anchor="middle" font-size="12" fill="#0F172A">กด "3. หน้าอนุมัติ VPN"</text>
-        <text x="314" y="88" text-anchor="middle" font-size="12" fill="#0F172A">ติ๊กเปิด Subnet Route</text>
-        <text x="314" y="106" text-anchor="middle" font-size="11" fill="#475569">และเปิดพอร์ต Firewall 8088</text>
+        <text x="314" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">ขั้นที่ 2 (เปิดพอร์ต 1 ครั้ง)</text>
+        <text x="314" y="68" text-anchor="middle" font-size="12" fill="#0F172A">กดปุ่ม "เปิดดูบนมือถือ"</text>
+        <text x="314" y="88" text-anchor="middle" font-size="12" fill="#0F172A">กดเปิดพอร์ต Firewall 8088</text>
+        <text x="314" y="106" text-anchor="middle" font-size="11" fill="#475569">ทำครั้งเดียวใช้ได้ตลอด</text>
 
         <line x1="404" y1="70" x2="432" y2="70" stroke="#2563EB" stroke-width="3" marker-end="url(#arr)"/>
 
         <rect x="438" y="18" width="175" height="104" rx="12" fill="#F0FDF4" stroke="#22C55E" stroke-width="2"/>
-        <text x="525" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#15803D">สเต็ป 4.3 (บนมือถือ)</text>
-        <text x="525" y="68" text-anchor="middle" font-size="12" fill="#0F172A">ลงแอป CCTV-Monitor.apk</text>
-        <text x="525" y="88" text-anchor="middle" font-size="12" fill="#0F172A">+ โหลด Tailscale (Play Store)</text>
+        <text x="525" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#15803D">ขั้นที่ 3 (บนมือถือ)</text>
+        <text x="525" y="68" text-anchor="middle" font-size="12" fill="#0F172A">เข้าแท็บ ตั้งค่า</text>
+        <text x="525" y="88" text-anchor="middle" font-size="12" fill="#0F172A">กดปุ่มใหญ่ VPN Tailscale</text>
         <text x="525" y="106" text-anchor="middle" font-size="11" fill="#475569">ล็อกอินบัญชีเดียวกับคอม</text>
 
         <line x1="613" y1="70" x2="641" y2="70" stroke="#16A34A" stroke-width="3" marker-end="url(#arrG)"/>
 
         <rect x="647" y="18" width="163" height="104" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
-        <text x="728" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">สเต็ป 4.4 (ดูได้ทุกที่!)</text>
+        <text x="728" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">ขั้นที่ 4 (ดูได้ทุกที่!)</text>
         <text x="728" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">เปิดแอป "CCTV บ้าน"</text>
-        <text x="728" y="88" text-anchor="middle" font-size="12" fill="#0F172A">ในบ้าน: กดดูได้เลย</text>
-        <text x="728" y="106" text-anchor="middle" font-size="11" fill="#15803D">นอกบ้าน: เปิด Tailscale -> สลับ VPN</text>
+        <text x="728" y="88" text-anchor="middle" font-size="12" fill="#0F172A">ในบ้าน: ใช้ Wi-Fi อัตโนมัติ</text>
+        <text x="728" y="106" text-anchor="middle" font-size="11" fill="#15803D">นอกบ้าน: สลับ VPN อัตโนมัติ</text>
       </svg>
     </div>
     <div class="flow-list">
-      <div class="flow-item"><span class="step-badge g">ติดตั้งแอปมือถือ (Android)</span><div>สแกน QR ด้านซ้ายในหน้าต่าง <b>เปิดดูบนมือถือ</b> หรือดาวน์โหลดไฟล์ <code>CCTV-Monitor-Mobile.apk</code> (v1.6.0) ลงมือถือ Android แล้วแตะติดตั้ง — เปิดแอปแล้วแตะปุ่ม <b>สแกน QR</b> ส่อง QR ด้านขวาเพื่อซิงก์ IP บ้านและ VPN อัตโนมัติ (รองรับสลับ Wi-Fi / VPN อัตโนมัติ)</div></div>
-      <div class="flow-item"><span class="step-badge t">สำหรับ iPhone / iPad (iOS)</span><div>เปิดลิงก์ <code>http://&lt;IP เครื่องคอม&gt;:8088/</code> ในแอป <b>Safari</b> → แตะปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น) → เลือก <b>เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)</b> จะได้แอปเต็มจอพร้อมดูสดและคลิปย้อนหลังทันทีโดยไม่ต้องใช้เครื่อง Mac หรือ App Store (นอกบ้านเปิด Tailscale VPN แล้วเปิดไอคอนเดิมได้เลย)</div></div>
-      <div class="flow-item"><span class="step-badge">เปิดสิทธิ์บนคอม</span><div>ในโปรแกรมบนคอม (Windows / Linux) กดปุ่ม <b>เปิดดูบนมือถือ</b> → กดปุ่ม <b>เปิดพอร์ต Firewall (8088)</b> 1 ครั้ง เพื่อให้มือถือ Android และ iPhone เชื่อมต่อเข้าเครื่องคอมได้ทันที</div></div>
+      <div class="flow-item"><span class="step-badge g">อัปเดตอัตโนมัติ (ครบ 3 ระบบ)</span><div>ทั้งแอป <b>Android</b> (แท็บ ตั้งค่า), โปรแกรม <b>Windows</b> และ <b>Linux</b> (ปุ่ม <b>อัปเดตอัตโนมัติ</b> ด้านล่างขวา) มีสวิตช์เลือกเปิด/ปิดอัปเดตอัตโนมัติได้เอง ค่ากล้อง รหัสผ่าน Telegram และไฟล์บันทึกเดิมจะไม่หายทั้งหมด</div></div>
+      <div class="flow-item"><span class="step-badge">ติดตั้ง / อัปเดต Linux ผ่าน Terminal</span><div>สำหรับเครื่อง Linux ที่เพิ่งลงใหม่ (หรือต่ำกว่า v1.5.0) วางคำสั่งเดียวนี้ใน Terminal (เก็บ <code>config.json</code> เดิมครบ):<br><code>wget -qO cctv-install.run https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.6.1/CCTV-Monitor-Linux-Installer.run &amp;&amp; bash cctv-install.run</code></div></div>
+      <div class="flow-item"><span class="step-badge t">สำหรับ iPhone / iPad (iOS)</span><div>เปิดลิงก์ <code>http://&lt;IP เครื่องคอม&gt;:8088/</code> ใน <b>Safari</b> → แตะปุ่มแชร์ → <b>เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)</b> ใช้งานดูสดและย้อนหลัง 24 ชม. ได้ฟรีทันที (ยังไม่พัฒนาแอป <code>.ipa</code> แยก)</div></div>
     </div>
   </div>
 
-  <!-- Step 5: Linux -->
-  <div class="card">
-    <h2><span class="num">5</span> ขั้นตอนติดตั้ง / อัปเดตลงเครื่อง Linux (เปิดรัน 24 ชม. อัตโนมัติ)</h2>
-    <div class="flow-list">
-      <div class="flow-item"><span class="step-badge">สเต็ป 5.1</span><div>เปิดหน้าต่าง <b>Terminal</b> (กด <code>Ctrl + Alt + T</code>) — หากยังไม่มี <code>wget</code> หรือ <code>curl</code> ให้ติดตั้งก่อนด้วย <code>sudo apt update &amp;&amp; sudo apt install -y wget</code></div></div>
-      <div class="flow-item"><span class="step-badge">สเต็ป 5.2</span><div>วางคำสั่งติดตั้งอัตโนมัติ 1 บรรทัด (เก็บ <code>config.json</code> เดิมให้อัตโนมัติเมื่ออัปเดต):<br><code>wget -qO cctv-install.run https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.6.0/CCTV-Monitor-Linux-Installer.run &amp;&amp; bash cctv-install.run</code></div></div>
-      <div class="flow-item"><span class="step-badge g">สเต็ป 5.3</span><div>เปิดหน้าจอโปรแกรมจากไอคอน Desktop หรือ <code>~/CCTV-Monitor/start.sh</code> — มีปุ่ม <b>เปิดดูบนมือถือ</b> (สแกน QR คู่โหลดแอป + เชื่อมต่อ เหมือนฝั่ง Windows) และปุ่ม <b>VPN / 24 ชม.</b> ที่คลุมดำหรือกด <b>คัดลอก</b> คำสั่ง <code>./setup-vpn.sh</code> / <code>./install-service.sh</code> ไปวางใน Terminal ได้ทันที</div></div>
-    </div>
-  </div>
-
-  <div class="section-label">ส่วนที่ 2 — ภาพรวมสถาปัตยกรรมระบบ และความหมายปุ่มทั้งหมด</div>
+  <div class="section-label">ส่วนที่ 2 — ภาพรวมระบบ, โครงสร้างโฟลเดอร์ และความหมายปุ่มทั้งหมด</div>
 
   <!-- Overview Diagram -->
   <div class="card">
@@ -158,7 +172,7 @@
         <text x="192" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">สาย LAN</text>
 
         <rect x="224" y="96" width="118" height="98" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2"/>
-        <text x="283" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">เราเตอร์ NT</text>
+        <text x="283" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">เราเตอร์หลัก</text>
         <text x="283" y="148" text-anchor="middle" font-size="12" fill="#2563EB">192.168.0.1</text>
         <text x="283" y="172" text-anchor="middle" font-size="11" fill="#475569">แจก IP อัตโนมัติ</text>
 
@@ -168,11 +182,11 @@
         <text x="458" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">คอมเซิร์ฟเวอร์</text>
         <text x="458" y="112" text-anchor="middle" font-size="11" fill="#93C5FD">(Windows / Linux)</text>
         <rect x="404" y="124" width="108" height="24" rx="6" fill="#16A34A"/><text x="458" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">AI ตรวจจับคน</text>
-        <rect x="404" y="154" width="108" height="24" rx="6" fill="#2563EB"/><text x="458" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">บันทึกคลิป MP4</text>
+        <rect x="404" y="154" width="108" height="24" rx="6" fill="#2563EB"/><text x="458" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">บันทึก 24 ชม.</text>
         <rect x="404" y="184" width="108" height="24" rx="6" fill="#0D9488"/><text x="458" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">เซิร์ฟเวอร์ :8088</text>
 
         <rect x="562" y="12" width="268" height="246" rx="16" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
-        <text x="580" y="36" font-size="14" font-weight="700" fill="#166534">มือถือของคุณ (ใช้ดูอย่างเดียว)</text>
+        <text x="580" y="36" font-size="14" font-weight="700" fill="#166534">มือถือของคุณ (ดูสด + ย้อนหลัง)</text>
 
         <path d="M 524 110 C 555 110, 560 95, 590 95" fill="none" stroke="#16A34A" stroke-width="3" marker-end="url(#arrG)"/>
         <rect x="596" y="58" width="216" height="78" rx="12" fill="#FFFFFF" stroke="#22C55E" stroke-width="2"/>
@@ -183,31 +197,27 @@
         <path d="M 524 185 C 555 185, 560 198, 590 198" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#arr)"/>
         <rect x="596" y="156" width="216" height="84" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
         <text x="704" y="180" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">แอปมือถือ "CCTV บ้าน"</text>
-        <text x="704" y="200" text-anchor="middle" font-size="12" fill="#475569">ดูภาพสดเรียลไทม์ + ดูคลิปย้อนหลัง</text>
-        <text x="704" y="222" text-anchor="middle" font-size="11" font-weight="700" fill="#2563EB">ในบ้านใช้ Wi-Fi • นอกบ้านเปิด Tailscale</text>
+        <text x="704" y="200" text-anchor="middle" font-size="12" fill="#475569">ภาพสด + ไทม์ไลน์ 24 ชม. + สลับเครื่อง</text>
+        <text x="704" y="222" text-anchor="middle" font-size="11" font-weight="700" fill="#2563EB">ในบ้าน Wi-Fi • นอกบ้าน Tailscale VPN</text>
       </svg>
     </div>
   </div>
 
   <!-- Buttons & Specs -->
   <div class="card">
-    <h2><span class="num">B</span> ความหมายปุ่มทั้งหมด &amp; ข้อควรทราบ</h2>
+    <h2><span class="num">B</span> ความหมายปุ่มหลักบนคอม &amp; สเปกเครื่องแนะนำ</h2>
     <div class="btns-grid">
       <div class="btn-doc"><span class="pill p-blue">ค้นหากล้องอัตโนมัติ</span><div>สแกนวง LAN + ONVIF เจอกล้องใหม่ใส่เข้าช่องว่างให้อัตโนมัติ</div></div>
       <div class="btn-doc"><span class="pill p-teal">แจ้งเตือน Telegram</span><div>ใส่ Bot Token, ดึง Chat ID อัตโนมัติ, ทดสอบส่งรูป+คลิป</div></div>
-      <div class="btn-doc"><span class="pill p-gray">ไฟล์ที่บันทึก</span><div>เปิดดูไฟล์ภาพ/คลิป, เปลี่ยนโฟลเดอร์เก็บไฟล์, ตั้งวันลบอัตโนมัติ</div></div>
-      <div class="btn-doc"><span class="pill p-gray">พับเก็บมุมจอ</span><div>ซ่อนลงไอคอนมุมขวาล่าง แต่ระบบยังเฝ้าระวังต่อเบื้องหลัง</div></div>
-      <div class="btn-doc"><span class="pill p-green">+ เพิ่มกล้อง</span><div>เพิ่มช่องกล้องตัวที่ 5, 6, 7... ได้ไม่จำกัด</div></div>
-      <div class="btn-doc"><span class="pill p-gray">VPN / สาย LAN</span><div>ติดตั้งและแชร์วงบ้านด้วย Tailscale VPN ฟรี หรือตั้ง IP ต่อตรง</div></div>
-      <div class="btn-doc"><span class="pill p-blue">ดูภาพสด</span><div>เปิดภาพสดผ่าน VLC เพื่อความลื่นไหลสูงสุด</div></div>
-      <div class="btn-doc"><span class="pill p-green">ตรวจจับคน</span><div>เปิด/หยุด AI ตรวจจับคน + บันทึกคลิปแยกโฟลเดอร์ <code>แจ้งเตือนตรวจพบคน/</code> + แจ้งเตือน Telegram</div></div>
-      <div class="btn-doc"><span class="pill p-gray">ตั้งค่า (บนการ์ดกล้อง)</span><div>ตั้งชื่อ/IP/รหัสผ่านกล้อง และติ๊กเปิด-ปิด <b>บันทึกวิดีโอต่อเนื่องตลอดเวลา (แบ่งไฟล์ทุก 10 นาที)</b> แยกเก็บในโฟลเดอร์ <code>บันทึกตลอดเวลา/</code></div></div>
-      <div class="btn-doc"><span class="pill p-teal">เปิดดูบนมือถือ</span><div>แสดง QR Code ดาวน์โหลดแอป + QR ซิงก์เชื่อมต่อ + ปุ่มเปิดพอร์ต Firewall 8088</div></div>
+      <div class="btn-doc"><span class="pill p-gray">ไฟล์ที่บันทึก</span><div>เปิดดูโฟลเดอร์ <code>recordings/YYYY-MM-DD/</code> แยก <code>แจ้งเตือนตรวจพบคน/</code> กับ <code>บันทึกตลอดเวลา/</code></div></div>
+      <div class="btn-doc"><span class="pill p-gray">พับเก็บมุมจอ</span><div>ซ่อนลงไอคอนมุมขวาล่างพร้อมป้ายสถานะสีเขียว (ยังเฝ้าระวังต่อเบื้องหลัง)</div></div>
+      <div class="btn-doc"><span class="pill p-green">อัปเดตอัตโนมัติ</span><div>เช็กเวอร์ชันล่าสุดจาก GitHub และอัปเดตโปรแกรมเองอัตโนมัติโดยเก็บค่าเดิมครบ</div></div>
+      <div class="btn-doc"><span class="pill p-teal">เปิดดูบนมือถือ</span><div>แสดง QR Code โหลดแอป + QR ซิงก์เชื่อมต่อ + ปุ่มเปิดพอร์ต Firewall 8088</div></div>
     </div>
     <div class="note">
       <b>ข้อควรทราบสำคัญ:</b><br>
-      • <b>การเปิดเครื่องทิ้งไว้:</b> เครื่องเซิร์ฟเวอร์ (Windows/Linux) ต้องเปิดไว้และตั้งไม่ให้เครื่อง Sleep เพื่อให้ตรวจจับและดูจากนอกบ้านได้ตลอด 24 ชม.<br>
-      • <b>สเปกสำหรับ 4 กล้องพร้อมบันทึก + AI (ไม่มีการ์ดจอแยก):</b> ขั้นต่ำ Intel Core i5 Gen 8 ขึ้นไป (4 คอร์ 8 เธรด) หรือ Mini PC Intel N100, RAM 8 GB, ฮาร์ดดิสก์ 250 GB+ (ถ้า i5 Gen 6 แนะนำ 1–2 กล้องกำลังลื่น)
+      • <b>การเปิดเครื่องทิ้งไว้:</b> เครื่องคอมเซิร์ฟเวอร์ (Windows หรือ Linux) ต้องเปิดไว้และตั้งไม่ให้เครื่อง Sleep เพื่อให้บันทึก 24 ชม. และดูจากนอกบ้านได้ตลอด<br>
+      • <b>สเปกสำหรับ 4 กล้องพร้อมบันทึก + AI (ไม่มีการ์ดจอแยก):</b> แนะนำ Intel Core i5 Gen 8 ขึ้นไป หรือ Mini PC Intel N100, RAM 8 GB, SSD 250 GB+
     </div>
   </div>
 </div>
