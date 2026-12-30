@@ -121,7 +121,7 @@
       </svg>
     </div>
     <div class="flow-list">
-      <div class="flow-item"><span class="step-badge g">ติดตั้งแอปมือถือ (Android)</span><div>สแกน QR ด้านซ้ายในหน้าต่าง <b>เปิดดูบนมือถือ</b> หรือดาวน์โหลดไฟล์ <code>CCTV-Monitor-Mobile.apk</code> (v1.3.0) ลงมือถือ Android แล้วแตะติดตั้ง — เปิดแอปแล้วแตะปุ่ม <b>สแกน QR</b> ส่อง QR ด้านขวาเพื่อซิงก์ IP บ้านและ VPN อัตโนมัติ (รองรับสลับ Wi-Fi / VPN อัตโนมัติ)</div></div>
+      <div class="flow-item"><span class="step-badge g">ติดตั้งแอปมือถือ (Android)</span><div>สแกน QR ด้านซ้ายในหน้าต่าง <b>เปิดดูบนมือถือ</b> หรือดาวน์โหลดไฟล์ <code>CCTV-Monitor-Mobile.apk</code> (v1.4.0) ลงมือถือ Android แล้วแตะติดตั้ง — เปิดแอปแล้วแตะปุ่ม <b>สแกน QR</b> ส่อง QR ด้านขวาเพื่อซิงก์ IP บ้านและ VPN อัตโนมัติ (รองรับสลับ Wi-Fi / VPN อัตโนมัติ)</div></div>
       <div class="flow-item"><span class="step-badge t">สำหรับ iPhone / iPad (iOS)</span><div>เปิดลิงก์ <code>http://&lt;IP เครื่องคอม&gt;:8088/</code> ในแอป <b>Safari</b> → แตะปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น) → เลือก <b>เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)</b> จะได้แอปเต็มจอพร้อมดูสดและคลิปย้อนหลังทันทีโดยไม่ต้องใช้เครื่อง Mac หรือ App Store (นอกบ้านเปิด Tailscale VPN แล้วเปิดไอคอนเดิมได้เลย)</div></div>
       <div class="flow-item"><span class="step-badge">เปิดสิทธิ์บนคอม</span><div>ในโปรแกรมบนคอม (Windows / Linux) กดปุ่ม <b>เปิดดูบนมือถือ</b> → กดปุ่ม <b>เปิดพอร์ต Firewall (8088)</b> 1 ครั้ง เพื่อให้มือถือ Android และ iPhone เชื่อมต่อเข้าเครื่องคอมได้ทันที</div></div>
     </div>
@@ -132,7 +132,7 @@
     <h2><span class="num">5</span> ขั้นตอนติดตั้ง / อัปเดตลงเครื่อง Linux (เปิดรัน 24 ชม. อัตโนมัติ)</h2>
     <div class="flow-list">
       <div class="flow-item"><span class="step-badge">สเต็ป 5.1</span><div>เปิดหน้าต่าง <b>Terminal</b> (กด <code>Ctrl + Alt + T</code>) — หากยังไม่มี <code>wget</code> หรือ <code>curl</code> ให้ติดตั้งก่อนด้วย <code>sudo apt update &amp;&amp; sudo apt install -y wget</code></div></div>
-      <div class="flow-item"><span class="step-badge">สเต็ป 5.2</span><div>วางคำสั่งติดตั้งอัตโนมัติ 1 บรรทัด (เก็บ <code>config.json</code> เดิมให้อัตโนมัติเมื่ออัปเดต):<br><code>wget -qO cctv-install.run https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.3.0/CCTV-Monitor-Linux-Installer.run &amp;&amp; bash cctv-install.run</code></div></div>
+      <div class="flow-item"><span class="step-badge">สเต็ป 5.2</span><div>วางคำสั่งติดตั้งอัตโนมัติ 1 บรรทัด (เก็บ <code>config.json</code> เดิมให้อัตโนมัติเมื่ออัปเดต):<br><code>wget -qO cctv-install.run https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.4.0/CCTV-Monitor-Linux-Installer.run &amp;&amp; bash cctv-install.run</code></div></div>
       <div class="flow-item"><span class="step-badge g">สเต็ป 5.3</span><div>เปิดหน้าจอโปรแกรมจากไอคอน Desktop หรือ <code>~/CCTV-Monitor/start.sh</code> — มีปุ่ม <b>เปิดดูบนมือถือ</b> (สแกน QR คู่โหลดแอป + เชื่อมต่อ เหมือนฝั่ง Windows) และปุ่ม <b>VPN / 24 ชม.</b> ที่คลุมดำหรือกด <b>คัดลอก</b> คำสั่ง <code>./setup-vpn.sh</code> / <code>./install-service.sh</code> ไปวางใน Terminal ได้ทันที</div></div>
     </div>
   </div>
