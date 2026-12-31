@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>คู่มือใช้งานและตั้งค่าทีละขั้นตอน (v1.6.3) — CCTV & Router Monitor</title>
+<title>คู่มือใช้งานและตั้งค่าทีละขั้นตอน (v1.7.0) — CCTV & Router Monitor</title>
 <style>
   :root { --bg:#F1F5F9; --card:#FFFFFF; --item:#F8FAFC; --ink:#0F172A; --sub:#475569; --blue:#0284C7; --green:#16A34A; --teal:#0F766E; --amber:#D97706; --red:#DC2626; --border:#CBD5E1; --code-bg:#E0F2FE; --code-ink:#0369A1; }
   html[data-theme="dark"] { --bg:#0B1120; --card:#162032; --item:#1E293B; --ink:#F8FAFC; --sub:#94A3B8; --blue:#38BDF8; --green:#22C55E; --teal:#34D399; --amber:#FBBF24; --red:#F87171; --border:#334155; --code-bg:#1E293B; --code-ink:#7DD3FC; }
@@ -55,16 +55,16 @@
 <body>
 <div class="hero">
   <h1>คู่มือการใช้งาน CCTV &amp; Router Monitor</h1>
-  <p>อ่านง่าย ทำตามได้ทีละขั้นตอน — ครบทั้งมือถือ Android, คอม Windows และ Linux</p>
-  <span class="ver-pill">เวอร์ชันล่าสุด v1.6.3</span>
+  <p>อ่านง่าย ทำตามได้ทีละขั้นตอน — ครบทั้งมือถือ iOS (iPhone/iPad), Android, คอม Windows และ Linux</p>
+  <span class="ver-pill">เวอร์ชันล่าสุด v1.7.0</span>
 </div>
 
 <div class="wrap">
-  <div class="section-label">ส่วนที่ 1 — วิธีใช้งานแอปมือถือ “CCTV บ้าน” (อ่านเข้าใจใน 1 นาที)</div>
+  <div class="section-label">ส่วนที่ 1 — วิธีใช้งานแอปมือถือ “CCTV บ้าน” (iOS &amp; Android — อ่านเข้าใจใน 1 นาที)</div>
 
   <!-- Step 1: Mobile App Usage Guide -->
   <div class="card">
-    <h2><span class="num num-g">1</span> วิธีใช้แอปมือถือ “CCTV บ้าน” (v1.6.3)</h2>
+    <h2><span class="num num-g">1</span> วิธีใช้แอปมือถือ “CCTV บ้าน” (iOS &amp; Android v1.7.0)</h2>
     <div class="flow-list">
       <div class="flow-item"><span class="step-badge g">แท็บ กล้องสด</span><div>
         • แตะที่ภาพกล้องหรือปุ่ม <b>ดูภาพสด • จอยคุม</b> เพื่อเปิดสัญญาณสดด้านบนพร้อม <b>จอยสติ๊ก 360° ด้านล่าง</b> ทันที<br>
@@ -94,6 +94,11 @@
         • <b>ดูกล้องนอกบ้าน (VPN):</b> เมื่อออกนอกบ้าน/ใช้เน็ต 4G/5G ให้กดปุ่มสีทองใหญ่ <b>เชื่อมต่อ / ดาวน์โหลดแอป VPN (Tailscale)</b> เพื่อมุด VPN เข้าบ้านฟรี<br>
         • <b>เปิด Telegram:</b> กดเพื่อข้ามไปเปิดแอป Telegram ดูแชตแจ้งเตือนได้ทันที (ไม่ส่งข้อความทดสอบ)<br>
         • <b>โหมดกลางคืน / กลางวัน:</b> คุมธีมมืด (Midnight Slate ถนอมสายตา) และธีมสว่าง (ขาวสะอาดคมชัด) พร้อมกันทั้งแอปและหน้าคู่มือ
+      </div></div>
+      <div class="flow-item"><span class="step-badge">ติดตั้งบน iPhone / iPad (iOS)</span><div>
+        รองรับ 2 วิธีตามความสะดวก:<br>
+        • <b>วิธี 1 — แอปเนทีฟ iOS (.ipa แท้ เขียนด้วย SwiftUI):</b> ดาวน์โหลด <code>CCTV-Monitor-iOS.ipa</code> จากหน้า Releases แล้วติดตั้งลง iPhone ด้วย <b>Sideloadly</b> หรือ <b>AltStore</b> (ได้กล้องสแกน QR เนทีฟ + สลับเซิร์ฟเวอร์ + ธีมมืด/สว่างเหมือน Android ทุกอย่าง)<br>
+        • <b>วิธี 2 — ติดตั้งด่วนผ่าน Safari (ไม่ใช้คอม ไม่หมดอายุ):</b> เปิด <code>http://IPคอม:8088</code> บน Safari แล้วแตะปุ่ม <b>ติดตั้งโปรไฟล์ iOS (1 แตะ)</b> หรือแตะแชร์ → <b>เพิ่มไปยังหน้าจอโฮม</b>
       </div></div>
     </div>
     <div class="tip"><b>วิธีเชื่อมต่อมือถือกับคอมครั้งแรก (ใช้เวลา 5 วินาที):</b> เปิดโปรแกรมบนคอม (Windows หรือ Linux) → กดปุ่ม <b>เปิดดูบนมือถือ</b> → กดปุ่ม <b>เปิดพอร์ต Firewall (8088)</b> 1 ครั้ง → บนมือถือเปิดแอป <b>CCTV บ้าน</b> แตะปุ่ม <b>สแกน QR</b> ส่องคิวอาร์ด้านขวาบนจอคอมได้เลยค่ะ</div>
