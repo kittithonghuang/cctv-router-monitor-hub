@@ -1213,23 +1213,31 @@
             </div>
             <h3 data-i18n="iosTitle">แอป iPhone / iPad (iOS Native &amp; โปรไฟล์)</h3>
             <p class="dl-desc" data-i18n="iosDesc">v1.7.0 พัฒนาแอป iOS แท้ด้วย SwiftUI (สแกน QR เนทีฟ, สลับเซิร์ฟเวอร์, ธีมมืด/สว่าง, จอย 360°, ย้อนหลัง 24 ชม.) พร้อมโปรไฟล์ติดตั้งด่วน .mobileconfig ผ่าน Safari ใน 1 แตะที่ไม่หมดอายุ</p>
-            <ul class="feat-list">
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="iosF1"><strong>วิธีเร็วสุด (ไม่ใช้คอม):</strong> เปิด http://&lt;IP คอม&gt;:8088/ ใน Safari → แตะ <b>ติดตั้งโปรไฟล์ iOS (1 แตะ)</b></span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="iosF2"><strong>แอปเนทีฟ SwiftUI (XcodeGen):</strong> ดาวน์โหลดชุดโปรเจกต์ iOS เพื่อคอมไพล์ลงเครื่องหรือผ่าน GitHub Actions macOS</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="iosF3"><strong>ดูนอกบ้านฟรี:</strong> เชื่อมต่อผ่านแอป Tailscale บน App Store สลับ Wi-Fi ↔ VPN อัตโนมัติ</span></li>
-            </ul>
+            <button type="button" class="qr-inline" id="open-ios-qr-modal" aria-haspopup="dialog" aria-controls="qr-modal-backdrop" aria-label="คลิกเพื่อขยาย QR Code สำหรับติดตั้งบน iPhone / iPad">
+              <div class="qr-frame">
+                <img src="assets/qr-ios-release.svg" alt="QR Code สำหรับสแกนติดตั้งแอป CCTV บ้าน บน iPhone / iPad (iOS)" width="68" height="68" />
+              </div>
+              <div class="qr-caption">
+                <strong data-i18n="qrIosTitle">สแกน QR ติดตั้งบน iPhone / iPad (iOS)</strong>
+                <span data-i18n="qrIosSub">เปิดกล้อง iPhone ส่องคิวอาร์โค้ดนี้เพื่อเปิดหน้าติดตั้งโปรไฟล์ 1 แตะผ่าน Safari ทันที</span>
+                <span class="qr-zoom-hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
+                  <span data-i18n="qrZoomHint">คลิกที่ QR เพื่อขยายใหญ่</span>
+                </span>
+              </div>
+            </button>
             <div class="file-meta">
               <div class="file-meta-row"><span>โปรเจกต์ SwiftUI iOS</span><code>CCTV-Monitor-iOS-Source.zip (XcodeGen)</code></div>
               <div class="file-meta-row"><span>ติดตั้งด่วนไม่หมดอายุ</span><code>/download/ios-profile (.mobileconfig)</code></div>
             </div>
             <div class="dl-actions-split">
-              <a class="btn btn-primary btn-sm" href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.7.0/CCTV-Monitor-iOS-Source.zip">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-                <span data-i18n="iosSrcBtn">โหลดชุด iOS (SwiftUI)</span>
+              <a class="btn btn-primary btn-sm" href="ios.html">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+                <span data-i18n="iosQuickBtn">ติดตั้งบน iPhone</span>
               </a>
-              <a class="btn btn-secondary btn-sm" href="#install" id="btn-ios-guide">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-                <span data-i18n="iosGuideBtn">วิธีติดตั้งบน iPhone</span>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.7.0/CCTV-Monitor-iOS-Source.zip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span data-i18n="iosSrcBtn">SwiftUI (.zip)</span>
               </a>
             </div>
           </article>
@@ -1534,15 +1542,15 @@ open CCTVMonitoriOS.xcodeproj</pre>
         </button>
       </div>
       <div class="qr-modal-big">
-        <img src="assets/qr-apk-release.svg" alt="QR Code ขนาดใหญ่สำหรับดาวน์โหลด CCTV-Monitor-Mobile.apk" width="252" height="252" />
+        <img id="qr-modal-img" src="assets/qr-apk-release.svg" alt="QR Code ขนาดใหญ่สำหรับดาวน์โหลดแอป" width="252" height="252" />
       </div>
-      <p class="qr-modal-note" data-i18n="qrModalNote">
-        เปิดกล้องมือถือ Android ส่องที่ QR Code นี้เพื่อดาวน์โหลดไฟล์ <strong>CCTV-Monitor-Mobile.apk</strong> (5.77 MB) ลงเครื่องแล้วแตะติดตั้งได้ทันที
+      <p class="qr-modal-note" id="qr-modal-note" data-i18n="qrModalNote">
+        เปิดกล้องมือถือ Android ส่องที่ QR Code นี้เพื่อดาวน์โหลดไฟล์ <strong>CCTV-Monitor-Mobile.apk</strong> (5.80 MB) ลงเครื่องแล้วแตะติดตั้งได้ทันที
       </p>
       <div class="dl-actions">
-        <a class="btn btn-primary" href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.7.0/CCTV-Monitor-Mobile.apk">
+        <a class="btn btn-primary" id="qr-modal-action" href="https://github.com/kittithonghuang/cctv-router-monitor/releases/download/v1.7.0/CCTV-Monitor-Mobile.apk">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-          <span data-i18n="dlAndBtn">ดาวน์โหลด Android (.apk)</span>
+          <span id="qr-modal-action-label" data-i18n="dlAndBtn">ดาวน์โหลด Android (.apk)</span>
         </a>
         <button type="button" class="btn btn-secondary btn-sm" id="close-qr-modal-btn" data-i18n="closeBtn">ปิดหน้าต่าง</button>
       </div>
@@ -1573,7 +1581,9 @@ open CCTVMonitoriOS.xcodeproj</pre>
           linCmdLbl: 'คำสั่งติดตั้ง / อัปเดตอัตโนมัติ v1.7.0 (วางใน Terminal แล้วกด Enter):', dlLinWgetBtn: 'คัดลอกคำสั่งติดตั้ง / อัปเดต v1.7.0 (wget แนะนำ)', dlLinCurlBtn: 'คัดลอกคำสั่งทางเลือก v1.7.0 (curl)',
           andTitle: 'แอปดูกล้องบนมือถือ Android', andDesc: 'v1.7.0 อัปเดตอัตโนมัติในแอป (เปิด/ปิดได้เอง ไม่ต้องสแกน QR ใหม่) ปุ่มลิงก์เปิดแอป Telegram โดยตรง ไทม์ไลน์ย้อนหลัง 24 ชม. สลับเครื่อง Linux/Windows และแตะ 2 ครั้งเต็มจอ',
           iosTitle: 'แอป iPhone / iPad (iOS Native &amp; โปรไฟล์)', iosDesc: 'v1.7.0 พัฒนาแอป iOS แท้ด้วย SwiftUI (สแกน QR เนทีฟ, สลับเซิร์ฟเวอร์, ธีมมืด/สว่าง, จอย 360°, ย้อนหลัง 24 ชม.) พร้อมโปรไฟล์ติดตั้งด่วน .mobileconfig ผ่าน Safari ใน 1 แตะที่ไม่หมดอายุ',
-          iosF1: '<strong>วิธีเร็วสุด (ไม่ใช้คอม):</strong> เปิด http://&lt;IP คอม&gt;:8088/ ใน Safari → แตะ <b>ติดตั้งโปรไฟล์ iOS (1 แตะ)</b>', iosF2: '<strong>แอปเนทีฟ SwiftUI (XcodeGen):</strong> ดาวน์โหลดชุดโปรเจกต์ iOS เพื่อคอมไพล์ลงเครื่องหรือผ่าน GitHub Actions macOS', iosF3: '<strong>ดูนอกบ้านฟรี:</strong> เชื่อมต่อผ่านแอป Tailscale บน App Store สลับ Wi-Fi ↔ VPN อัตโนมัติ', iosSrcBtn: 'โหลดชุด iOS (SwiftUI)', iosGuideBtn: 'วิธีติดตั้งบน iPhone', iosTsBtn: 'Tailscale iOS',
+          qrIosTitle: 'สแกน QR ติดตั้งบน iPhone / iPad (iOS)', qrIosSub: 'เปิดกล้อง iPhone ส่องคิวอาร์โค้ดนี้เพื่อเปิดหน้าติดตั้งโปรไฟล์ 1 แตะผ่าน Safari ทันที',
+          qrIosModalTitle: 'สแกน QR ติดตั้งบน iPhone / iPad (iOS)', qrIosModalNote: 'เปิดกล้อง iPhone / iPad ส่อง QR Code นี้เพื่อเปิดหน้าติดตั้งโปรไฟล์ <strong>CCTV บ้าน (1 แตะ ไม่หมดอายุ)</strong> ผ่าน Safari ได้ทันทีค่ะ',
+          iosQuickBtn: 'ติดตั้งบน iPhone', iosSrcBtn: 'SwiftUI (.zip)', iosGuideBtn: 'วิธีติดตั้งบน iPhone', iosTsBtn: 'Tailscale iOS',
           qrTitle: 'สแกน QR โหลด APK ลงมือถือ Android', qrSub: 'เปิดกล้องมือถือ Android ส่องคิวอาร์โค้ดนี้เพื่อดาวน์โหลดไฟล์ติดตั้งทันที', qrZoomHint: 'คลิกที่ QR เพื่อขยายใหญ่', qrModalTitle: 'สแกน QR ดาวน์โหลดแอป Android', qrModalNote: 'เปิดกล้องมือถือ Android ส่องที่ QR Code นี้เพื่อดาวน์โหลดไฟล์ <strong>CCTV-Monitor-Mobile.apk</strong> (5.80 MB) ลงเครื่องแล้วแตะติดตั้งได้ทันที', closeBtn: 'ปิดหน้าต่าง', dlAndBtn: 'ดาวน์โหลด Android (.apk)',
           emptyMsg: 'ไม่พบรายการที่ตรงกับคำค้นหา ลองพิมพ์คำอื่น เช่น Windows, Linux, APK หรือ VPN',
           ex1Title: 'คู่มือการใช้งานแบบมีภาพประกอบ', ex1Sub: 'สอนตั้งค่าทีละขั้นตอน + คำอธิบายทุกปุ่ม (ภาษาไทย)',
@@ -1603,7 +1613,9 @@ open CCTVMonitoriOS.xcodeproj</pre>
           linCmdLbl: 'Auto-install / update command v1.7.0 (paste in Terminal & press Enter):', dlLinWgetBtn: 'Copy v1.7.0 Install / Update (wget Recommended)', dlLinCurlBtn: 'Copy Alternative v1.7.0 Command (curl)',
           andTitle: 'Android Mobile Viewer (.apk)', andDesc: 'v1.7.0 In-app Auto-Update with toggle switch (no QR re-scan), direct Telegram app link button, 24h interactive timeline, 1-tap Linux/Windows server switcher, and double-tap fullscreen.',
           iosTitle: 'iPhone / iPad (SwiftUI App &amp; Profile)', iosDesc: 'v1.7.0 includes a native SwiftUI iOS 16+ app project (AVFoundation QR scanner, multi-server switcher, Dark/Light theme, 360° joystick, 24h playback) plus a 1-tap .mobileconfig full-screen Safari profile that never expires.',
-          iosF1: '<strong>Fastest (No PC):</strong> Open http://&lt;PC-IP&gt;:8088/ in Safari → tap <b>1-Tap iOS Profile</b>', iosF2: '<strong>Native SwiftUI (XcodeGen):</strong> Download the iOS project to build in Xcode or GitHub Actions macOS', iosF3: '<strong>Free Remote Access:</strong> Pair with Tailscale on App Store with auto Wi-Fi ↔ VPN failover', iosSrcBtn: 'iOS SwiftUI Project', iosGuideBtn: 'iPhone Setup Guide', iosTsBtn: 'Tailscale iOS',
+          qrIosTitle: 'Scan QR for iPhone / iPad (iOS)', qrIosSub: 'Point your iPhone camera here to open the 1-tap Safari profile installer immediately',
+          qrIosModalTitle: 'Scan QR to Install on iPhone / iPad (iOS)', qrIosModalNote: 'Point your iPhone/iPad camera at this QR code to open the <strong>1-tap Safari full-screen profile installer</strong> immediately.',
+          iosQuickBtn: 'Install on iPhone', iosSrcBtn: 'SwiftUI (.zip)', iosGuideBtn: 'iPhone Setup Guide', iosTsBtn: 'Tailscale iOS',
           qrTitle: 'Scan QR for Android APK', qrSub: 'Point your Android camera here to download the APK directly', qrZoomHint: 'Click QR to enlarge', qrModalTitle: 'Scan QR to Download Android APK', qrModalNote: 'Point your Android camera at this QR code to download <strong>CCTV-Monitor-Mobile.apk</strong> (5.80 MB) directly onto your phone.', closeBtn: 'Close', dlAndBtn: 'Download Android (.apk)',
           emptyMsg: 'No matching packages or FAQ found. Try Windows, Linux, APK, or VPN.',
           ex1Title: 'Illustrated Step-by-Step Manual', ex1Sub: 'Setup walkthrough, button guide & architecture overview',
@@ -1749,20 +1761,39 @@ open CCTVMonitoriOS.xcodeproj</pre>
         btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy')));
       });
 
-      // QR Lightbox Modal
+      // QR Lightbox Modal (Supports BOTH Android APK QR and iPhone/iPad iOS QR)
       const qrBackdrop = document.getElementById('qr-modal-backdrop');
       const openQrBtn = document.getElementById('open-qr-modal');
+      const openIosQrBtn = document.getElementById('open-ios-qr-modal');
       const closeQrBtn = document.getElementById('close-qr-modal');
       const closeQrBtn2 = document.getElementById('close-qr-modal-btn');
-      function openQrModal() {
+      const qrTitleEl = document.getElementById('qr-modal-title');
+      const qrImgEl = document.getElementById('qr-modal-img');
+      const qrNoteEl = document.getElementById('qr-modal-note');
+      const qrActEl = document.getElementById('qr-modal-action');
+      const qrActLbl = document.getElementById('qr-modal-action-label');
+      let lastQrTrigger = openQrBtn;
+
+      function openQrModal(mode) {
+        const isIos = (mode === 'ios');
+        lastQrTrigger = isIos ? openIosQrBtn : openQrBtn;
+        if (qrTitleEl) qrTitleEl.textContent = isIos ? i18n[lang].qrIosModalTitle : i18n[lang].qrModalTitle;
+        if (qrImgEl) {
+          qrImgEl.src = isIos ? 'assets/qr-ios-release.svg' : 'assets/qr-apk-release.svg';
+          qrImgEl.alt = isIos ? 'QR Code ติดตั้งบน iPhone / iPad (iOS)' : 'QR Code ดาวน์โหลด CCTV-Monitor-Mobile.apk';
+        }
+        if (qrNoteEl) qrNoteEl.innerHTML = isIos ? i18n[lang].qrIosModalNote : i18n[lang].qrModalNote;
+        if (qrActEl) qrActEl.href = isIos ? 'ios.html' : (BASE_DL + 'CCTV-Monitor-Mobile.apk');
+        if (qrActLbl) qrActLbl.textContent = isIos ? i18n[lang].iosQuickBtn : i18n[lang].dlAndBtn;
         qrBackdrop.classList.add('open');
         closeQrBtn.focus();
       }
       function closeQrModal() {
         qrBackdrop.classList.remove('open');
-        openQrBtn.focus();
+        if (lastQrTrigger) lastQrTrigger.focus();
       }
-      openQrBtn.addEventListener('click', openQrModal);
+      if (openQrBtn) openQrBtn.addEventListener('click', () => openQrModal('android'));
+      if (openIosQrBtn) openIosQrBtn.addEventListener('click', () => openQrModal('ios'));
       closeQrBtn.addEventListener('click', closeQrModal);
       closeQrBtn2.addEventListener('click', closeQrModal);
       qrBackdrop.addEventListener('click', (e) => { if (e.target === qrBackdrop) closeQrModal(); });
