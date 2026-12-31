@@ -36,11 +36,11 @@
     .lead { margin: 0; color: var(--sub); font-size: 14px; }
     .card {
       background: var(--card); border: 1px solid var(--line);
-      border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+      border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 11px;
     }
     .card h2 { margin: 0; font-size: 16.5px; color: var(--ink); }
     .sub { margin: 0; font-size: 13px; color: var(--sub); }
-    .row { display: grid; grid-template-columns: 1fr 100px; gap: 8px; }
+    .row { display: grid; grid-template-columns: 1fr 92px; gap: 8px; }
     label { display: block; font-size: 12px; font-weight: 700; color: var(--sub); margin-bottom: 4px; }
     input {
       width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 12px;
@@ -56,6 +56,13 @@
     .btn-pri { background: var(--accent); color: #FFFFFF; }
     .btn-sec { background: var(--inner); color: var(--ink); border: 1px solid var(--line); }
     .btn-vpn { background: var(--amber); color: #1C1917; }
+    .preset-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .preset-btn {
+      min-height: 40px; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--inner); color: var(--ink);
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .preset-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
     .steps { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--sub); display: flex; flex-direction: column; gap: 6px; }
     .steps strong { color: var(--ink); }
     .note {
@@ -71,37 +78,53 @@
     <div class="hero">
       <div class="badge">iPhone / iPad • iOS v1.7.0</div>
       <h1>ติดตั้งแอป “CCTV บ้าน” บน iOS</h1>
-      <p class="lead">ดูภาพสด จอยสติ๊ก 360° และย้อนหลัง 24 ชม. แบบเต็มจอบนหน้าโฮม iPhone / iPad</p>
+      <p class="lead">ตั้งค่าเริ่มต้นเป็นเครื่อง Windows หลักไว้ให้แล้ว แตะติดตั้งผ่าน Safari ได้ทันทีโดยไม่ต้องสแกนที่เครื่องคอม</p>
     </div>
 
     <div class="card">
-      <h2>วิธีที่ 1: ติดตั้งด่วนใน 1 แตะ (แนะนำ — ไม่หมดอายุ)</h2>
-      <p class="sub">ต่อ Wi-Fi บ้านเดียวกับคอมพิวเตอร์ (หรือเปิด Tailscale VPN) แล้วใส่ IP เครื่องคอมด้านล่าง</p>
+      <h2>1. ติดตั้งโปรไฟล์แอปเต็มจอ (ไม่หมดอายุ)</h2>
+      <p class="sub">เลือกโหมดใช้งาน (แตะปุ่มด้านล่างจะโหลดไฟล์โปรไฟล์ผ่าน HTTPS ทันที ไม่ขึ้น Error)</p>
+
+      <a class="btn btn-pri" id="btnInstallLan" href="/api/ios-profile?ip=192.168.0.8&port=8088&label=CCTV+%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99">
+        ติดตั้งโปรไฟล์ (ดูในบ้าน Wi-Fi • 192.168.0.8)
+      </a>
+      <a class="btn btn-vpn" id="btnInstallVpn" href="/api/ios-profile?ip=100.96.88.17&port=8088&label=CCTV+%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99+(VPN)">
+        ติดตั้งโปรไฟล์ (ดูนอกบ้าน / อยู่ไกล • Tailscale VPN)
+      </a>
+
+      <ol class="steps">
+        <li>เปิดหน้านี้ด้วย <strong>Safari</strong> บน iPhone/iPad แล้วแตะปุ่มติดตั้งด้านบน → กด <strong>อนุญาต (Allow)</strong></li>
+        <li>ไปที่แอป <strong>การตั้งค่า (Settings)</strong> → <strong>ทั่วไป (General)</strong> → <strong>VPN และการจัดการอุปกรณ์</strong></li>
+        <li>แตะโปรไฟล์ <strong>CCTV บ้าน (iOS)</strong> → กด <strong>ติดตั้ง</strong> → ไอคอนแอปเต็มจอจะขึ้นบนหน้าโฮมพร้อมเปิดดูได้ทันที</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>2. ปรับแก้ IP เอง หรือเปิดดูใน Safari ทันที</h2>
+      <div class="preset-row">
+        <button type="button" class="preset-btn active" id="preLan">Wi-Fi บ้าน (192.168.0.8)</button>
+        <button type="button" class="preset-btn" id="preVpn">นอกบ้าน VPN (100.96.88.17)</button>
+      </div>
       <div class="row">
         <div>
-          <label for="ipInput">IP เครื่องคอม (Wi-Fi หรือ Tailscale)</label>
-          <input id="ipInput" type="text" inputmode="decimal" placeholder="192.168.0.8" value="192.168.0.8" />
+          <label for="ipInput">IP เครื่องคอม</label>
+          <input id="ipInput" type="text" inputmode="decimal" value="192.168.0.8" />
         </div>
         <div>
           <label for="portInput">พอร์ต</label>
           <input id="portInput" type="text" inputmode="numeric" value="8088" />
         </div>
       </div>
-      <button type="button" class="btn btn-pri" id="btnInstallProfile">ติดตั้งโปรไฟล์แอป CCTV บ้าน (1 แตะ)</button>
+      <button type="button" class="btn btn-pri" id="btnInstallCustom">ติดตั้งโปรไฟล์ตาม IP ด้านบน</button>
       <button type="button" class="btn btn-sec" id="btnOpenSafari">เปิดหน้าดูกล้องสดใน Safari ทันที</button>
-      <ol class="steps">
-        <li>เปิดหน้านี้ด้วย <strong>Safari</strong> แล้วแตะปุ่ม <strong>ติดตั้งโปรไฟล์แอป CCTV บ้าน</strong> → กด <strong>อนุญาต (Allow)</strong></li>
-        <li>ไปที่แอป <strong>การตั้งค่า (Settings)</strong> → <strong>ทั่วไป (General)</strong> → <strong>VPN และการจัดการอุปกรณ์</strong></li>
-        <li>แตะโปรไฟล์ <strong>CCTV บ้าน (iOS)</strong> → กด <strong>ติดตั้ง</strong> ไอคอนแอปเต็มจอจะขึ้นบนหน้าโฮมทันทีค่ะ</li>
-      </ol>
     </div>
 
     <div class="card">
-      <h2>วิธีที่ 2: ดูนอกบ้าน &amp; แอปเนทีฟ SwiftUI</h2>
+      <h2>3. แอปเสริมสำหรับดูนอกบ้าน &amp; โค้ด SwiftUI</h2>
       <a class="btn btn-vpn" href="https://apps.apple.com/app/tailscale/id1470499037" target="_blank" rel="noopener">ดาวน์โหลด Tailscale VPN (App Store ฟรี)</a>
       <a class="btn btn-sec" href="https://github.com/kittithonghuang/cctv-router-monitor/releases/latest/download/CCTV-Monitor-iOS-Source.zip">ดาวน์โหลดโปรเจกต์ SwiftUI iOS (.zip)</a>
       <div class="note">
-        <strong>เคล็ดลับบนคอม:</strong> กดปุ่ม <strong>เปิดดูบนมือถือ</strong> ในโปรแกรม CCTV Monitor บน Windows/Linux แล้วส่อง <strong>QR Code สำหรับ iPhone</strong> ด้วยกล้อง iPhone ได้โดยไม่ต้องพิมพ์ IP เองเลยค่ะ
+        <strong>กรณีดูจากเครื่องที่อยู่ไกล:</strong> เปิดแอป <strong>Tailscale</strong> บน iPhone/iPad (ใช้อีเมลที่กดรับคำเชิญแชร์แล้ว) แล้วเปิดสวิตช์ VPN จากนั้นแตะไอคอน <strong>CCTV บ้าน (VPN)</strong> บนหน้าโฮมดูกล้องได้ทันทีค่ะ
       </div>
     </div>
 
@@ -114,30 +137,42 @@
     (function () {
       var ipEl = document.getElementById('ipInput');
       var portEl = document.getElementById('portInput');
+      var preLan = document.getElementById('preLan');
+      var preVpn = document.getElementById('preVpn');
       var q = new URLSearchParams(location.search);
       try {
         ipEl.value = q.get('ip') || localStorage.getItem('cctv_ios_ip') || '192.168.0.8';
         portEl.value = q.get('port') || localStorage.getItem('cctv_ios_port') || '8088';
       } catch (e) {}
 
-      function getBase() {
+      function setPreset(ip, isVpn) {
+        ipEl.value = ip;
+        preLan.classList.toggle('active', !isVpn);
+        preVpn.classList.toggle('active', isVpn);
+      }
+      preLan.addEventListener('click', function () { setPreset('192.168.0.8', false); });
+      preVpn.addEventListener('click', function () { setPreset('100.96.88.17', true); });
+
+      function getClean() {
         var ip = (ipEl.value || '').trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
         var port = (portEl.value || '8088').trim() || '8088';
-        if (!ip) { alert('กรุณาใส่ IP เครื่องคอมก่อนค่ะ เช่น 192.168.0.8'); return ''; }
+        if (!ip) { alert('กรุณาใส่ IP เครื่องคอมก่อนค่ะ เช่น 192.168.0.8'); return null; }
         try {
           localStorage.setItem('cctv_ios_ip', ip);
           localStorage.setItem('cctv_ios_port', port);
         } catch (e) {}
-        return 'http://' + ip + ':' + port;
+        return { ip: ip, port: port };
       }
 
-      document.getElementById('btnInstallProfile').addEventListener('click', function () {
-        var base = getBase();
-        if (base) location.href = base + '/download/ios-profile';
+      document.getElementById('btnInstallCustom').addEventListener('click', function () {
+        var c = getClean();
+        if (!c) return;
+        location.href = '/api/ios-profile?ip=' + encodeURIComponent(c.ip) + '&port=' + encodeURIComponent(c.port);
       });
       document.getElementById('btnOpenSafari').addEventListener('click', function () {
-        var base = getBase();
-        if (base) location.href = base + '/';
+        var c = getClean();
+        if (!c) return;
+        location.href = 'http://' + c.ip + ':' + c.port + '/';
       });
     })();
   </script>
